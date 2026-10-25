@@ -1,3 +1,4 @@
+using PersonalSpace.Api.Data;
 using PersonalSpace.Api.Models;
 
 namespace PersonalSpace.Api.Endpoints;
@@ -8,7 +9,30 @@ public static class MovieEndpoints
   {
     var group = app.MapGroup("/api/movies").WithTags("Movies");
 
-    group.MapGet("/reviews", () =>
+    group.MapPost("/review", (
+      CreateMovieReviewRequest request,
+      AppDbContext db
+    ) =>
+    {
+      var review = new MovieReview
+      {
+        Title = request.Title,
+        Year = request.Year,
+        Rating = request.Rating,
+        Text = request.Text,
+        CreatedAt = DateTime.UtcNow,
+      };
+
+      db.MoviesReviews.Add(review);
+      db.SaveChanges();
+
+      return Results.Ok();
+    });
+
+    group.MapGet("/reviews", (
+      MoviewsReviewsRequest request,
+      AppDbContext db
+    ) =>
     {
       MovieReview[] movies = [
         new MovieReview
@@ -29,7 +53,9 @@ public static class MovieEndpoints
         }
       ];
 
-      return Results.Ok(movies);
+      var reviews = db.MoviesReviews.Take(request.PageSize);
+
+      return Results.Ok(reviews);
     });
   }
 }

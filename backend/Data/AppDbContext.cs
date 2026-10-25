@@ -1,0 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using PersonalSpace.Api.Models;
+
+namespace PersonalSpace.Api.Data;
+
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+  public DbSet<MovieReview> MoviesReviews { get; set; }
+}

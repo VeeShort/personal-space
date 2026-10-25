@@ -41,15 +41,21 @@
         <div>
           <span class="movie-title"></span>
           <span class="movie-year"></span>
+          <span class="movie-rating"></span>
         </div>
         <div class="movie-review"></div>
       </div>
     </div>
   </template>
 
+  <template id="error-template">
+    <p>Something broke on the server <img src="../assets/img/sad_face.gif" alt="sad face gif"></p>
+  </template>
+
 <script>
   const container = document.getElementById('reviews-container');
   const template = document.getElementById('review-template');
+  const errTemplate = document.getElementById('error-template');
 
   const apiUrl = 'http://localhost:5101';
 
@@ -61,7 +67,10 @@
         renderReviews(data);
       }, 500);
     })
-    .catch(error => console.error(error));
+    .catch(error => {
+      console.error(error);
+      showError();
+    });
 
     function renderReviews(reviews) {
       container.replaceChildren();
@@ -72,10 +81,18 @@
         item.querySelector('.movie-title').textContent = review.title;
         item.querySelector('.movie-year').textContent = `(${review.year})`;
         item.querySelector('.movie-review').textContent = review.text;
-        // item.querySelector('.movie-rating').textContent = review.rating;
+        item.querySelector('.movie-rating').textContent = review.rating;
 
         container.appendChild(item);
       });
+    }
+
+    function showError() {
+      container.replaceChildren();
+
+      const errTpl = errTemplate.content.cloneNode(true);
+
+      container.appendChild(errTpl);
     }
 </script>
 </body>
