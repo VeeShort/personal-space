@@ -13,3 +13,6 @@
   background-color: #b3b3b3;
   border: 2px outset rgb(117, 117, 117);
 }
+.button.primary {
+  min-width: 80px;
+}

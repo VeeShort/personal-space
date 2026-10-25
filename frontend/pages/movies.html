@@ -1,1 +1,82 @@
-<h1>Movies</h1>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movies Reviews</title>
+  <style>
+    .movie-review-container {
+      padding: 8px;
+      border: 1px outset grey;
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .movie-poster {
+      display: block;
+      object-fit: cover;
+      height: 80px;
+    }
+    .movie-title {
+      font-weight: 600;
+    }
+    .movie-title, .movie-year {
+      font-size: 24px;
+    }
+    .movie-year {
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>My personal reviews of movies I watched recently</h2>
+
+  <div id="reviews-container">
+    <img src="../assets/img/loading.gif" alt="loading pic">
+  </div>
+
+  <template id="review-template">
+    <div class="movie-review-container">
+      <img class="movie-poster" src="" alt="movie poster">
+      <div>
+        <div>
+          <span class="movie-title"></span>
+          <span class="movie-year"></span>
+        </div>
+        <div class="movie-review"></div>
+      </div>
+    </div>
+  </template>
+
+<script>
+  const container = document.getElementById('reviews-container');
+  const template = document.getElementById('review-template');
+
+  const apiUrl = 'http://localhost:5101';
+
+  fetch(apiUrl + '/api/movies/reviews')
+    .then(response => response.json())
+    .then(data => {
+      // avoid loading indicator flickering with setTimeout
+      setTimeout(() => {
+        renderReviews(data);
+      }, 500);
+    })
+    .catch(error => console.error(error));
+
+    function renderReviews(reviews) {
+      container.replaceChildren();
+
+      reviews.forEach(review => {
+        const item = template.content.cloneNode(true);
+
+        item.querySelector('.movie-title').textContent = review.title;
+        item.querySelector('.movie-year').textContent = `(${review.year})`;
+        item.querySelector('.movie-review').textContent = review.text;
+        // item.querySelector('.movie-rating').textContent = review.rating;
+
+        container.appendChild(item);
+      });
+    }
+</script>
+</body>
+</html>
