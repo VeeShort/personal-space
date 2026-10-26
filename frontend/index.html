@@ -23,9 +23,38 @@
       left: -10px;
       pointer-events: none;
     }
+    .under-construction {
+      position: absolute;
+      z-index: 999;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      background-image: url("./assets/img/space-bg.jpg");
+      background-size: 256px 256px;
+
+      img {
+        display: block;
+        width: 600px;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        margin: auto;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <div class="under-construction">
+    <center style="color: #ccc">
+      <br>
+      <h2>This page is currently under construction, please come back a bit later :)</h2>
+    </center>
+    <img src="./assets/img/under_construction.gif" alt="under construction gif">
+  </div>
 
   <center class="full-height">
     <div class="relative container-l full-height">

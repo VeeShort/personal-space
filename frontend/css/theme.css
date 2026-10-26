@@ -11,6 +11,7 @@ body, html {
 body {
   background-image: url("../assets/img/space-bg.jpg");
   background-size: 256px 256px;
+  image-rendering: pixelated;
 }
 
 .full-height {
