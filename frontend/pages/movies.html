@@ -25,6 +25,16 @@
     .movie-year {
       font-size: 20px;
     }
+    .movie-rating {
+      .star {
+        float: right;
+        height: 24px;
+
+        &.disabled {
+          filter: grayscale();
+        }
+      }
+    }
   </style>
 </head>
 <body>
@@ -48,6 +58,10 @@
     </div>
   </template>
 
+  <template id="rating-star-template">
+    <img class="star" src="../assets/img/star_spin_slow.gif" alt="spinning star">
+  </template>
+
   <template id="error-template">
     <p>Something broke on the server <img src="../assets/img/sad_face.gif" alt="sad face gif"></p>
   </template>
@@ -56,6 +70,7 @@
   const container = document.getElementById('reviews-container');
   const template = document.getElementById('review-template');
   const errTemplate = document.getElementById('error-template');
+  const starTemplate = document.getElementById('rating-star-template');
 
   const apiUrl = 'http://localhost:5101';
 
@@ -81,7 +96,17 @@
         item.querySelector('.movie-title').textContent = review.title;
         item.querySelector('.movie-year').textContent = `(${review.year})`;
         item.querySelector('.movie-review').textContent = review.text;
-        item.querySelector('.movie-rating').textContent = review.rating;
+
+        for (let i = 1; i <= 10; i++) {
+          const star = starTemplate.content.cloneNode(true);
+
+          if (i > review.rating) {
+            star.querySelector('img').classList.add('disabled');
+          }
+
+          item.querySelector('.movie-rating').appendChild(star);
+
+        }
 
         container.appendChild(item);
       });

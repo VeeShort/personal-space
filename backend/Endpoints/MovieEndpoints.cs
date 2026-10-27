@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using PersonalSpace.Api.Data;
 using PersonalSpace.Api.Models;
 
@@ -17,10 +18,10 @@ public static class MovieEndpoints
       var review = new MovieReview
       {
         Title = request.Title,
-        Year = request.Year,
+        Year = request.YearReleased,
         Rating = request.Rating,
         Text = request.Text,
-        CreatedAt = DateTime.UtcNow,
+        CreatedAt = request.CreatedAt,
       };
 
       db.MoviesReviews.Add(review);
@@ -29,33 +30,48 @@ public static class MovieEndpoints
       return Results.Ok();
     });
 
-    group.MapGet("/reviews", (
-      MoviewsReviewsRequest request,
+    group.MapGet("/reviews", async (
+      [AsParameters] GetMoviewsReviewsRequest request,
+      AppDbContext db,
+      CancellationToken cancellationToken
+    ) =>
+    {
+      var pageSize = request.PageSize ?? 25;
+      var page = request.Page ?? 1;
+
+      if (page < 1 || pageSize < 1 || pageSize > 100)
+      {
+        return Results.BadRequest(
+          "Page must be at least 1, and PageSize must be between 1 and 100."
+        );
+      }
+
+      var reviews = await db.MoviesReviews
+        .AsNoTracking()
+        .OrderBy(r => r.CreatedAt)
+        .Skip((page - 1) * pageSize)
+        .Take(pageSize)
+        .ToListAsync(cancellationToken);
+
+      return Results.Ok(reviews);
+    });
+
+    group.MapDelete("/review/{id:guid}", async (
+      Guid id,
       AppDbContext db
     ) =>
     {
-      MovieReview[] movies = [
-        new MovieReview
-        {
-          Title = "Chocolat",
-          Year = 2000,
-          Rating = 8,
-          Text = "Interesting movie, unexpectedly good. I liked the story, cinematography and individual performances. The more you getting older, the more you like this kind of movies",
-          CreatedAt = new DateTime(2026, 10, 24),
-        },
-        new MovieReview
-        {
-          Title = "Dark City",
-          Year = 1998,
-          Rating = 8,
-          Text = "One of the best steam punk movies of all time. And one of my favorites. It has this unique atmosphere. Also did you know that the rooftop decorations from this movie were later used in the Matrix?",
-          CreatedAt = new DateTime(2026, 10, 22),
-        }
-      ];
+      var review = await db.MoviesReviews.FindAsync(id);
 
-      var reviews = db.MoviesReviews.Take(request.PageSize);
+      if (review is null)
+      {
+        return Results.NotFound();
+      }
 
-      return Results.Ok(reviews);
+      db.MoviesReviews.Remove(review);
+      await db.SaveChangesAsync();
+
+      return Results.NoContent();
     });
   }
 }

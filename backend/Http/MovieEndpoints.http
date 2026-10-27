@@ -1,0 +1,17 @@
+### Get all reviews
+GET http://localhost:5101/api/movies/reviews?page=1&pageSize=10
+
+### Create a review
+POST http://localhost:5101/api/movies/review
+Content-Type: application/json
+
+{
+  "title": "Dark City",
+  "yearReleased": 1998,
+  "rating": 8,
+  "text": "One of the best steam punk movies of all time. And one of my favorites. It has this unique atmosphere. Also did you know that the rooftop decorations from this movie were later used in the Matrix?",
+  "createdAt": "2026-10-22T20:00:00Z"
+}
+
+### Delete a review
+DELETE http://localhost:5101/api/movies/review/01a17f2f-efcd-7912-9bb9-b58fd0e4cada
