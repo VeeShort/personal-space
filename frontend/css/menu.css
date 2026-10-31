@@ -1,0 +1,68 @@
+#main-menu {
+  width: 640px;
+  height: 480px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    /* transition: 0.3s ease-out; */
+  }
+
+  img.menu-img-active {
+    opacity: 1;
+  }
+
+  .main-menu__link-container {
+    z-index: 999;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border: 4px ridge #60567e;
+    box-sizing: border-box;
+
+    a {
+      position: absolute;
+      /* border: 1px dashed white; */
+      display: block;
+    }
+
+    #menu-link-cube {
+      width: 150px;
+      height: 166px;
+      top: 134px;
+      right: 46px;
+    }
+
+    #menu-link-cone {
+      width: 140px;
+      height: 154px;
+      left: 24px;
+      bottom: 78px;
+    }
+
+    #menu-link-temple {
+      width: 78px;
+      height: 95px;
+      top: 122px;
+      left: 131px;
+    }
+
+    #menu-link-sphere {
+      width: 57px;
+      height: 50px;
+      top: 155px;
+      left: 315px;
+    }
+  }
+}

@@ -5,6 +5,7 @@
   <title>✰ Roasted Shorts</title>
   <link rel="stylesheet" href="./css/theme.css">
   <link rel="stylesheet" href="./css/theme-ui.css">
+  <link rel="stylesheet" href="./css/menu.css">
 
   <style>
     iframe[name="content"] {
@@ -48,6 +49,20 @@
 </head>
 <body>
 
+  <div id="main-menu">
+    <div class="main-menu__link-container">
+      <a id="menu-link-cube" href=""></a>
+      <a id="menu-link-cone" href=""></a>
+      <a id="menu-link-temple" href=""></a>
+      <a id="menu-link-sphere" href=""></a>
+    </div>
+    <img id="menu-img-idle" class="menu-img-active" src="./assets/img/menu/web_default_websafe.png" alt="menu idle">
+    <img id="menu-img-cube" src="./assets/img/menu/web_cube_websafe.png" alt="menu idle">
+    <img id="menu-img-cone" src="./assets/img/menu/web_cone_websafe.png" alt="menu idle">
+    <img id="menu-img-temple" src="./assets/img/menu/web_temple_websafe.png" alt="menu idle">
+    <img id="menu-img-sphere" src="./assets/img/menu/web_sphere_websafe.png" alt="menu idle">
+  </div>
+
   <!-- <div class="under-construction">
     <center style="color: #ccc">
       <br>
@@ -56,7 +71,7 @@
     <img src="./assets/img/under_construction.gif" alt="under construction gif">
   </div> -->
 
-  <center class="full-height">
+  <!-- <center class="full-height">
     <div class="relative container-l full-height">
       <img id="axel" src="./assets/img/axel.gif" alt="axel">
       <iframe
@@ -81,50 +96,52 @@
         ></iframe>
       </div>
     </div>
-  </center>
+  </center> -->
 
-  <a href="https://www.linkedin.com/in/veeshort/" target="_blank" title="My LinkedIn page">
+  <!-- <a href="https://www.linkedin.com/in/veeshort/" target="_blank" title="My LinkedIn page">
     <img id="rotating-pc" src="./assets/img/computer_rotate.gif" alt="rotating computer pic">
-  </a>
+  </a> -->
 </body>
 
+<script src="./js/menu.js"></script>
+
 <script>
-const pages = {
-  home: 'home.html',
-  movies: 'movies.html',
-  about: 'about.html',
-  guestbook: 'guestbook.html',
-  devlog: 'devlog.html',
-  gallery: 'gallery.html'
-};
-const iframe = document.querySelector('iframe[name="content"]');
+// const pages = {
+//   home: 'home.html',
+//   movies: 'movies.html',
+//   about: 'about.html',
+//   guestbook: 'guestbook.html',
+//   devlog: 'devlog.html',
+//   gallery: 'gallery.html'
+// };
+// const iframe = document.querySelector('iframe[name="content"]');
 
-function navigate(page) {
-  if (!pages[page]) {
-    return;
-  }
+// function navigate(page) {
+//   if (!pages[page]) {
+//     return;
+//   }
 
-  const url = new URL(window.location.href);
+//   const url = new URL(window.location.href);
 
-  url.searchParams.set('page', page);
-  window.history.pushState({ page }, '', url);
+//   url.searchParams.set('page', page);
+//   window.history.pushState({ page }, '', url);
 
-  setIframePageUrl(page);
-}
+//   setIframePageUrl(page);
+// }
 
-function loadPageFromUrl() {
-  const url = new URL(window.location.href);
-  const page = url.searchParams.get('page') || 'home';
+// function loadPageFromUrl() {
+//   const url = new URL(window.location.href);
+//   const page = url.searchParams.get('page') || 'home';
 
-  setIframePageUrl(page);
-}
+//   setIframePageUrl(page);
+// }
 
-function setIframePageUrl(page) {
-  iframe.src = './pages/' + (pages[page] || pages.home);
-}
+// function setIframePageUrl(page) {
+//   iframe.src = './pages/' + (pages[page] || pages.home);
+// }
 
-window.addEventListener('popstate', loadPageFromUrl);
+// window.addEventListener('popstate', loadPageFromUrl);
 
-loadPageFromUrl();
-</script>
+// loadPageFromUrl();
+// </script>
 </html>
