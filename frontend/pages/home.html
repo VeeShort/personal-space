@@ -1,6 +1,76 @@
-<h1>Home</h1>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/theme-ui.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <title>Home</title>
+  <style>
+    .welcome-message {
+      margin-top: 60px;
+      color: white;
+      font-size: 24px;
+      text-align: center;
+    }
+    .welcome-message.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <p class="welcome-message hidden">Welcome, pick your destination</p>
 
-<p>Hi! Welcome to Roasted Shorts personal page!</p>
-<p>In today's world and job market often you want to do this:</p>
-<img src="../assets/img/computer_bang.gif" alt="smash_head_in_computer_pic">
-<p>There is nothing much to say...</p>
+  <div id="main-menu" class="frame-border">
+    <div class="main-menu__link-container">
+      <a id="menu-link-cube" data-locked title="<u̧n̴der̶ c̴o̷nstru̷ctio̶n>" href=""></a>
+      <a id="menu-link-cone" data-locked title="<u̧n̴der̶ c̴o̷nstru̷ctio̶n>" href=""></a>
+      <a id="menu-link-temple" data-locked title="<u̧n̴der̶ c̴o̷nstru̷ctio̶n>" href=""></a>
+      <a id="menu-link-sphere" title="The Sphere of Knowledge" onclick="navigate('about')"></a>
+    </div>
+    <button
+      id="btn-enter"
+      data-event-block
+      onclick="onEnter()"
+    >ENTER</button>
+    <img class="menu-img-enter" data-event-block src="../assets/img/menu/web_default_websafe_blured.png" alt="menu idle blured">
+    <img id="menu-img-idle" class="menu-img-active" src="../assets/img/menu/web_default_websafe.png" alt="menu idle">
+    <img id="menu-img-cube" src="../assets/img/menu/web_cube_websafe.png" alt="menu idle">
+    <img id="menu-img-cone" src="../assets/img/menu/web_cone_websafe.png" alt="menu idle">
+    <img id="menu-img-temple" src="../assets/img/menu/web_temple_websafe.png" alt="menu idle">
+    <img id="menu-img-sphere" src="../assets/img/menu/web_sphere_websafe.png" alt="menu idle">
+  </div>
+
+  <script src="../js/menu.js"></script>
+  <script>
+    const welcomeMsg = document.querySelector('.welcome-message');
+
+    if (!window.top.appState.isMenuBlocked) {
+      removeMenuBlock();
+    }
+
+    function onEnter() {
+      removeMenuBlock();
+
+      window.top.appState.isMenuBlocked = false;
+    }
+
+    function removeMenuBlock() {
+      const menuBlocks = document.querySelectorAll('[data-event-block]');
+
+      menuBlocks.forEach(el => {
+        el.remove();
+      });
+
+      welcomeMsg.classList.remove('hidden');
+    }
+
+    function navigate(page) {
+      parent.postMessage({
+        type: 'iframe-navigation',
+        page,
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,3 +1,62 @@
-<h1>About</h1>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/theme-ui.css">
+  <title>Sphere of Knowledge</title>
+  <style>
+    body {
+      background-image: url('../assets/img/web_sphere_closeup.png');
+      background-size: cover;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-md">
+    <div class="frame-border panel-content block-centered">
+      <div class="blog-container">
+        <center><h1>The Sphere of Knowledge</h1></center>
+        <p>
+          Welcome to the <i>Sphere of Knowledge</i>!
+        </p>
+        <p>
+          Here you can find some info about this website and some other random stuff.
+          <br>
+          The website is currently in active development, so not much to see here.
+        </p>
+        <p>
+          This site is a personal project of mine that should help me learn
+          .NET by making and self-hosting and API for this site on a Raspberry Pi 4 (that is in progress).
+        </p>
+        <p>
+          Pages such as <b>Guestbook</b>, <b>Chat</b>, <b>Photo Gallery</b> are in the plans.
+          <br>
+          There are some more interesting stuff ahead if I will find enough strength in myself, he-he.
+        </p>
+        <p>
+          <b>No AI</b> was used to make this website.
+          <br>
+          All background and menu images were made by me in Ubuntu with Bryce3D 3.0 (run on Wine 11)
+          <br>
+          <br>
+          <img style="width: 100%" src="../assets/img/bryce3d_editor_screenshot.png" alt="Bryce3D screenshot">
+        </p>
+        <p>
+          See you in a while :)
+        </p>
+        <a onclick="navigate('home')">Go back to menu</a>
+      </div>
+    </div>
+  </div>
 
-<p>Currently this website is under construction. Please stand by</p>
+  <script>
+    function navigate(page) {
+      parent.postMessage({
+        type: 'iframe-navigation',
+        page,
+      });
+    }
+  </script>
+</body>
+</html>

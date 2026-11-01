@@ -2,8 +2,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>✰ Roasted Shorts</title>
-  <link rel="stylesheet" href="./css/theme.css">
+  <title>✦ SkyTown ✦</title>
+  <link rel="stylesheet" href="./css/common.css">
   <link rel="stylesheet" href="./css/theme-ui.css">
   <link rel="stylesheet" href="./css/menu.css">
 
@@ -11,26 +11,15 @@
     iframe[name="content"] {
       display: block;
       width: 100%;
-      min-height: 60vh;
+      height: 100%;
+      /* min-height: 60vh; */
     }
     #rotating-pc {
       position: absolute;
       bottom: 24px;
       right: 24px;
     }
-    #axel {
-      position: absolute;
-      top: 30px;
-      left: -10px;
-      pointer-events: none;
-    }
     .under-construction {
-      position: absolute;
-      z-index: 999;
-      width: 100vw;
-      height: 100vh;
-      top: 0;
-      left: 0;
       background-image: url("./assets/img/space-bg.jpg");
       background-size: 256px 256px;
 
@@ -45,25 +34,16 @@
         margin: auto;
       }
     }
+    .menu-container {
+      position: relative;
+      width: 640px;
+      height: 480px;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
-
-  <div id="main-menu">
-    <div class="main-menu__link-container">
-      <a id="menu-link-cube" href=""></a>
-      <a id="menu-link-cone" href=""></a>
-      <a id="menu-link-temple" href=""></a>
-      <a id="menu-link-sphere" href=""></a>
-    </div>
-    <img id="menu-img-idle" class="menu-img-active" src="./assets/img/menu/web_default_websafe.png" alt="menu idle">
-    <img id="menu-img-cube" src="./assets/img/menu/web_cube_websafe.png" alt="menu idle">
-    <img id="menu-img-cone" src="./assets/img/menu/web_cone_websafe.png" alt="menu idle">
-    <img id="menu-img-temple" src="./assets/img/menu/web_temple_websafe.png" alt="menu idle">
-    <img id="menu-img-sphere" src="./assets/img/menu/web_sphere_websafe.png" alt="menu idle">
-  </div>
-
-  <!-- <div class="under-construction">
+  <!-- <div class="under-construction full-size-cover">
     <center style="color: #ccc">
       <br>
       <h2>This page is currently under construction, please come back a bit later :)</h2>
@@ -71,77 +51,23 @@
     <img src="./assets/img/under_construction.gif" alt="under construction gif">
   </div> -->
 
-  <!-- <center class="full-height">
-    <div class="relative container-l full-height">
-      <img id="axel" src="./assets/img/axel.gif" alt="axel">
-      <iframe
-        style="width: 100%"
-        src="./components/audio-player/audio-player.html"
-        frameborder="0"
-      ></iframe>
-      <div>
-        <button class="button primary" onclick="navigate('home')">Home</a>
-        <button class="button primary" onclick="navigate('movies')">Movies</a>
-        <button class="button primary" onclick="navigate('gallery')">Gallery</a>
-        <button class="button primary" onclick="navigate('about')">About</a>
-        <button class="button primary" onclick="navigate('guestbook')">Guestbook</a>
-        <button class="button primary" onclick="navigate('devlog')">Devlog</a>
-      </div>
-
-      <div class="panel-content">
-        <iframe
-          name="content"
-          src="./pages/home.html"
-          frameborder="0"
-        ></iframe>
-      </div>
-    </div>
-  </center> -->
+  <div class="iframe-content-container">
+    <iframe
+      name="content"
+      src="./pages/home.html"
+      frameborder="0"
+    ></iframe>
+  </div>
 
   <!-- <a href="https://www.linkedin.com/in/veeshort/" target="_blank" title="My LinkedIn page">
     <img id="rotating-pc" src="./assets/img/computer_rotate.gif" alt="rotating computer pic">
   </a> -->
 </body>
-
-<script src="./js/menu.js"></script>
-
 <script>
-// const pages = {
-//   home: 'home.html',
-//   movies: 'movies.html',
-//   about: 'about.html',
-//   guestbook: 'guestbook.html',
-//   devlog: 'devlog.html',
-//   gallery: 'gallery.html'
-// };
-// const iframe = document.querySelector('iframe[name="content"]');
-
-// function navigate(page) {
-//   if (!pages[page]) {
-//     return;
-//   }
-
-//   const url = new URL(window.location.href);
-
-//   url.searchParams.set('page', page);
-//   window.history.pushState({ page }, '', url);
-
-//   setIframePageUrl(page);
-// }
-
-// function loadPageFromUrl() {
-//   const url = new URL(window.location.href);
-//   const page = url.searchParams.get('page') || 'home';
-
-//   setIframePageUrl(page);
-// }
-
-// function setIframePageUrl(page) {
-//   iframe.src = './pages/' + (pages[page] || pages.home);
-// }
-
-// window.addEventListener('popstate', loadPageFromUrl);
-
-// loadPageFromUrl();
-// </script>
+  window.appState = {
+    isMenuBlocked: true
+  };
+</script>
+<script src="./js/audio.js"></script>
+<script src="./js/iframe.js"></script>
 </html>
