@@ -1,1 +1,170 @@
-<h1>Guestbook</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guestbook</title>
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/theme-ui.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <script src="../js/http-client.js"></script>
+  <style>
+    body {
+      background-image: url('../assets/img/Clouds_\(Windows_95\).png');
+      background-size: cover;
+    }
+
+    #form-guestbook.hidden {
+      display: none;
+    }
+
+    #form-guestbook {
+      width: 400px;
+      height: 180px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: auto;
+      box-shadow: -10px 10px #00000075;
+
+      form {
+        display: flex;
+        flex-direction: column;
+
+        * {
+          display: block;
+        }
+
+        input, textarea {
+          padding: 2px 5px;
+        }
+
+        textarea {
+          resize: none;
+          height: 100px;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="form-guestbook" class="frame-border panel-content hidden">
+    <form onsubmit="onFormSubmit(event)">
+      <input
+        type="text"
+        name="username"
+        placeholder="Your name"
+        maxlength="64"
+      >
+      <textarea
+        required
+        name="message"
+        placeholder="Your message"
+        maxlength="255"
+      ></textarea>
+      <br>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <div class="container-md">
+    <div class="frame-border panel-content block-centered">
+      <div class="blog-container">
+        <center>
+          <img src="../assets/img/guestbook_heading.png" alt="Guestbook">
+        </center>
+        <p>Welcome to the Guestbook!</p>
+        <img src="../assets/img/guestbook.gif" alt="Guestbook animation">
+        <p>Feel free to <a onclick="showForm()">sign</a> :)</p>
+      </div>
+
+      <div id="messages">
+
+      </div>
+    </div>
+  </div>
+
+  <template id="message-template">
+    <div class="username">username</div>
+    <div class="message">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat laudantium ipsum, quae aspernatur vel unde, amet cumque eius dignissimos vitae repellat velit quam iure nulla placeat sed! Quasi, sed soluta.</div>
+  </template>
+
+  <template id="error-template">
+    Something went wrong loading data :(
+  </template>
+
+  <script>
+    (async function () {
+      const messages = await HttpClient.get({
+        url: '/guestbook/messages',
+      });
+
+      if (messages) {
+        setTimeout(() => {
+          render(messages);
+        }, 500);
+      } else {
+        showError();
+      }
+    })();
+
+    const formContainer = document.getElementById('form-guestbook');
+    const form = document.querySelector('#form-guestbook form');
+
+    parent.postMessage({
+      type: 'play-audio',
+      audio: 'guestbook',
+    });
+
+    function showForm() {
+      formContainer.classList.remove('hidden');
+    }
+
+    async function onFormSubmit(event) {
+      event.preventDefault();
+
+      const formData = new FormData(event.target);
+      const username = (formData.get('username') ?? '').trim();
+      const message = (formData.get('message') ?? '').trim();
+
+      console.log(username, message);
+
+      await HttpClient.post({
+        url: '/guestbook/message',
+        data: {
+          username,
+          message
+        },
+      });
+      // window.location.reload();
+    }
+
+    const container = document.getElementById('messages');
+    const errTemplate = document.getElementById('error-template');
+    const messageTemplate = document.getElementById('message-template');
+
+    function render(reviews) {
+      container.replaceChildren();
+
+      reviews.forEach(review => {
+        const item = messageTemplate.content.cloneNode(true);
+
+        item.querySelector('.username').textContent = message.username;
+        item.querySelector('.message').textContent = message.text;
+
+        container.appendChild(item);
+      });
+    }
+
+    function showError() {
+      container.replaceChildren();
+
+      const errTpl = errTemplate.content.cloneNode(true);
+
+      container.appendChild(errTpl);
+    }
+  </script>
+</body>
+</html>

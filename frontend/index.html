@@ -6,7 +6,8 @@
   <link rel="stylesheet" href="./css/common.css">
   <link rel="stylesheet" href="./css/theme-ui.css">
   <link rel="stylesheet" href="./css/menu.css">
-
+  <link rel="shortcut icon" href="./assets/img/favicon.png" type="image/png">
+  <script defer src="./js/audio.js"></script>
   <style>
     iframe[name="content"] {
       display: block;
@@ -57,6 +58,26 @@
       src="./pages/home.html"
       frameborder="0"
     ></iframe>
+
+    <div class="controls">
+      <button
+        id="controls-mute-toggle"
+        class="on"
+        onclick="toggleAudioMute()"
+        title="Toggle audio on/off"
+      >
+        <img
+          data-target-state="on"
+          src="./assets/img/controls/loudspeaker_rays_1.png"
+          alt="toggle audio"
+        >
+        <img
+          data-target-state="off"
+          src="./assets/img/controls/loudspeaker_muted_1.png"
+          alt="toggle audio"
+        >
+      </button>
+    </div>
   </div>
 
   <!-- <a href="https://www.linkedin.com/in/veeshort/" target="_blank" title="My LinkedIn page">
@@ -68,6 +89,6 @@
     isMenuBlocked: true
   };
 </script>
-<script src="./js/audio.js"></script>
 <script src="./js/iframe.js"></script>
+<script src="./js/controls.js"></script>
 </html>

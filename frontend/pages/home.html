@@ -19,7 +19,9 @@
   </style>
 </head>
 <body>
-  <p class="welcome-message hidden">Welcome, pick your destination</p>
+  <p class="welcome-message hidden">
+    <img src="../assets/img/home_heading.png" alt="Welcome, choose your destination">
+  </p>
 
   <div id="main-menu" class="frame-border">
     <div class="main-menu__link-container">
@@ -63,6 +65,11 @@
       });
 
       welcomeMsg.classList.remove('hidden');
+
+      parent.postMessage({
+        type: 'play-audio',
+        audio: 'home'
+      });
     }
 
     function navigate(page) {

@@ -1,9 +1,9 @@
 const iframe = document.querySelector('iframe[name="content"]');
 const pages = {
   home: 'home.html',
-  // movies: 'movies.html',
+  movies: 'movies.html',
   about: 'about.html',
-  // guestbook: 'guestbook.html',
+  guestbook: 'guestbook.html',
   // devlog: 'devlog.html',
   // gallery: 'gallery.html'
 };
@@ -21,6 +21,11 @@ window.addEventListener('message', (e) => {
 function navigate(page) {
   if (!pages[page]) {
     return;
+  }
+
+  if (window.top.appState.isMenuBlocked) {
+    console.log('menu is blocked!');
+    page = 'home';
   }
 
   const url = new URL(window.location.href);

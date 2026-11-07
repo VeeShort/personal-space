@@ -72,7 +72,7 @@
   const errTemplate = document.getElementById('error-template');
   const starTemplate = document.getElementById('rating-star-template');
 
-  const apiUrl = 'http://localhost:5101';
+  const apiUrl = 'https://api.roasted-shorts.online';
 
   fetch(apiUrl + '/api/movies/reviews')
     .then(response => response.json())

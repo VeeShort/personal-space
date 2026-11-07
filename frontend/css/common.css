@@ -65,3 +65,42 @@ a {
 .relative {
   position: relative;
 }
+
+.controls {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+
+  button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    img {
+      width: 32px;
+    }
+
+    &:hover {
+      rotate: -15deg;
+      scale: 1.1;
+    }
+  }
+
+  button.on {
+    img[data-target-state="on"] {
+      display: block;
+    }
+    img[data-target-state="off"] {
+      display: none;
+    }
+  }
+
+  button.off {
+    img[data-target-state="on"] {
+      display: none;
+    }
+    img[data-target-state="off"] {
+      display: block;
+    }
+  }
+}

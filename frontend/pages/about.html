@@ -16,7 +16,9 @@
   <div class="container-md">
     <div class="frame-border panel-content block-centered">
       <div class="blog-container">
-        <center><h1>The Sphere of Knowledge</h1></center>
+        <center>
+          <img src="../assets/img/about_heading.png" alt="The spehere of knowledge">
+        </center>
         <p>
           Welcome to the <i>Sphere of Knowledge</i>!
         </p>
@@ -27,23 +29,30 @@
         </p>
         <p>
           This site is a personal project of mine that should help me learn
-          .NET by making and self-hosting and API for this site on a Raspberry Pi 4 (that is in progress).
+          <a href="https://dotnet.microsoft.com/en-us/" target="_blank">.NET</a> by making and self-hosting and API for this site on a <a href="https://www.raspberrypi.com/" target="_blank">Raspberry Pi 4</a> (that is in progress).
         </p>
+        <center>
+          <a href="https://www.raspberrypi.com/" target="_blank">
+            <img src="../assets/img/cpu.gif" alt="computer chip">
+          </a>
+        </center>
         <p>
           Pages such as <b>Guestbook</b>, <b>Chat</b>, <b>Photo Gallery</b> are in the plans.
           <br>
           There are some more interesting stuff ahead if I will find enough strength in myself, he-he.
         </p>
         <p>
-          <b>No AI</b> was used to make this website.
+          <img src="../assets/img/no_alien.gif" alt="No AI">
+          <b>This website is 100% handcrafted with love</b>
           <br>
-          All background and menu images were made by me in Ubuntu with Bryce3D 3.0 (run on Wine 11)
+          All background and menu images were made with Bryce3D:
           <br>
           <br>
           <img style="width: 100%" src="../assets/img/bryce3d_editor_screenshot.png" alt="Bryce3D screenshot">
         </p>
         <p>
-          See you in a while :)
+          See you in a while
+          <img src="../assets/img/smiley_face_subtle.gif" alt="smiley face">
         </p>
         <a onclick="navigate('home')">Go back to menu</a>
       </div>
@@ -51,6 +60,11 @@
   </div>
 
   <script>
+    parent.postMessage({
+      type: 'play-audio',
+      audio: 'about',
+    });
+
     function navigate(page) {
       parent.postMessage({
         type: 'iframe-navigation',
