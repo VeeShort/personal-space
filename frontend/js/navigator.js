@@ -3,4 +3,8 @@ function navigate(page) {
     type: 'iframe-navigation',
     page,
   });
+
+  parent.postMessage({
+    type: 'stop-audio',
+  });
 }

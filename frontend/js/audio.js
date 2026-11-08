@@ -43,6 +43,10 @@ const sounds = {
         break;
       case 'mute-audio':
         toggleMute();
+        break;
+      case 'stop-audio':
+        stopAudioOnLayer(0);
+        break;
       default:
         return;
     }
@@ -61,20 +65,20 @@ function toggleMute() {
 }
 
 /** Stop all sounds on the same "layer" when playing an audio */
-function stopBgAll(targetAudio) {
+function stopAudioOnLayer(layer) {
   getAllSounds().forEach(sound => {
-    if (sounds[targetAudio].layer === sound.layer) {
+    if (layer === sound.layer) {
       sound.audio.pause();
     }
   });
 }
 
 function playAudio(audio) {
-  stopBgAll(audio);
-
   if (!sounds[audio].audio) {
     return;
   }
+
+  stopAudioOnLayer(sounds[audio].layer);
 
   const readyState = sounds[audio].audio.readyState;
 

@@ -6,7 +6,6 @@
   <title>Guestbook</title>
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/theme-ui.css">
-  <link rel="stylesheet" href="../css/menu.css">
   <script src="../js/http-client.js"></script>
   <style>
     body {
@@ -61,18 +60,22 @@
     }
 
     #messages {
+      columns: 3 250px;
+      column-gap: 16px;
       overflow-y: auto;
-      flex: 1;
       padding: 4px 10px;
     }
 
     .guestbook-message-container {
-      margin-bottom: 16px;
       padding: 5px 8px;
-      border: 1px solid blueviolet;
+      break-inside: avoid;
+      margin-bottom: 16px;
 
       .username {
         font-weight: 600;
+      }
+      .date {
+
       }
     }
   </style>
@@ -103,10 +106,6 @@
   <div class="container-md">
     <div class="main-container frame-border panel-content block-centered">
       <div class="blog-container">
-        <div class="navigation-links">
-          <a onclick="navigate('home')">< Home</a>
-          <a onclick="navigate('about')">The Sphere of Knowledge ></a>
-        </div>
         <center>
           <img src="../assets/img/guestbook_heading.png" alt="Guestbook">
         </center>
@@ -124,14 +123,16 @@
   </div>
 
   <template id="message-template">
-    <div class="guestbook-message-container">
+    <div class="guestbook-message-container frame-border">
       <div class="username">username</div>
       <div class="message">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat laudantium ipsum, quae aspernatur vel unde, amet cumque eius dignissimos vitae repellat velit quam iure nulla placeat sed! Quasi, sed soluta.</div>
+      <br>
+      <div class="date">[date]</div>
     </div>
   </template>
 
   <template id="error-template">
-    Something went wrong loading data :(
+    Loading failed, please try again later
   </template>
 
   <script src="../js/navigator.js"></script>
@@ -174,7 +175,7 @@
         },
       });
 
-      addMessage(message);
+      addMessage(message, true);
       localStorage.setItem('isGuestbookSigned', '1');
       updateSignMessage();
     }
@@ -203,13 +204,16 @@
       messages.forEach(message => addMessage(message));
     }
 
-    function addMessage(message) {
+    function addMessage(message, prepend = false) {
       const item = messageTemplate.content.cloneNode(true);
 
       item.querySelector('.username').textContent = message.username;
       item.querySelector('.message').textContent = message.message;
+      item.querySelector('.date').textContent = new Date(message.createdAt).toLocaleDateString();
 
-      container.appendChild(item);
+      prepend
+        ? container.prepend(item)
+        : container.appendChild(item);
     }
 
     async function getMessages() {

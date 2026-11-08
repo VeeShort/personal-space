@@ -12,14 +12,20 @@ h1 {
 }
 
 @font-face {
-  font-family: 'Fanwood';
-  src: url(../fonts/fanwood-webfont.ttf);
+  font-family: 'LeagueMono';
+  src: url('../fonts/LeagueMono-VF.woff2');
 }
 
 body {
-  font-family: Impact, 'Times New Roman', Times, sans-serif;
+  font-family: 'LeagueMono', 'Times New Roman', Times, sans-serif;
   background-color: black;
   image-rendering: pixelated;
+  font-size: 14px;
+}
+
+button {
+  font-family: 'LeagueMono', 'Times New Roman', Times, sans-serif;
+  font-size: 14px;
 }
 
 a {
@@ -112,4 +118,12 @@ a {
 .navigation-links {
   display: flex;
   justify-content: space-between;
+}
+
+.list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style-type: circle;
 }

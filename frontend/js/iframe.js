@@ -1,4 +1,5 @@
 const iframe = document.querySelector('iframe[name="content"]');
+const iframeNav = document.querySelector('iframe[name="navigation"]');
 const pages = {
   home: 'home.html',
   about: 'about.html',
@@ -23,11 +24,6 @@ function navigate(page) {
     return;
   }
 
-  if (window.top.appState.isMenuBlocked) {
-    console.log('menu is blocked!');
-    page = 'home';
-  }
-
   const url = new URL(window.location.href);
 
   url.searchParams.set('page', page);
@@ -45,6 +41,14 @@ function loadPageFromUrl() {
 
 function setIframePageUrl(page) {
   iframe.src = './pages/' + (pages[page] || pages.home);
+
+  toggleNavigationMenu(page);
+}
+
+function toggleNavigationMenu(page) {
+  page === 'home'
+    ? iframeNav.classList.add('hidden')
+    : iframeNav.classList.remove('hidden');
 }
 
 window.addEventListener('popstate', loadPageFromUrl);

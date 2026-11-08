@@ -1,0 +1,71 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/theme-ui.css">
+  <style>
+    body {
+      background-image: url('../../assets/img/web_purple_haze.png');
+    }
+    .nav-pillar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background-color: #60567e;
+      border-style: outset;
+      width: 30px;
+      height: 120px;
+      z-index: 1;
+      box-sizing: border-box;
+    }
+    nav {
+      display: flex;
+      flex-direction: column;
+
+      .nav-button {
+        cursor: pointer;
+        position: relative;
+        background-color: #60567e;
+        border-style: outset;
+        min-height: 40px;
+        color: #ffffcc;
+        text-align: right;
+        transition: 0.1s ease-out;
+        left: 30px;
+        width: 300px;
+
+        &:hover {
+          border-style: ridge;
+          left: 0px;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-pillar frame-border"></div>
+  <nav>
+    <button
+      class="nav-button frame-border"
+      onclick="navigate('home')"
+    >
+      Home
+    </button>
+    <button
+      class="nav-button frame-border"
+      onclick="navigate('about')"
+    >
+      The Sphere of Knowledge
+    </button>
+    <button
+      class="nav-button frame-border"
+      onclick="navigate('guestbook')"
+    >
+      The Cone of Whispers
+    </button>
+  </nav>
+
+  <script src="../../js/navigator.js"></script>
+</body>
+</html>
