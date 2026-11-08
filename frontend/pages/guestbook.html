@@ -135,6 +135,10 @@
     Loading failed, please try again later
   </template>
 
+  <template id="empty-template">
+    It is empty, be the first one to sign!
+  </template>
+
   <script src="../js/navigator.js"></script>
   <script>
     updateSignMessage();
@@ -145,6 +149,11 @@
 
     const formContainer = document.getElementById('form-guestbook');
     const form = document.querySelector('#form-guestbook form');
+
+    const container = document.getElementById('messages');
+    const errTemplate = document.getElementById('error-template');
+    const emptyTemplate = document.getElementById('empty-template');
+    const messageTemplate = document.getElementById('message-template');
 
     // parent.postMessage({
     //   type: 'play-audio',
@@ -175,7 +184,14 @@
         },
       });
 
+      const msgNodes = document.querySelectorAll('.message');
+
+      if (!msgNodes.length) {
+        container.replaceChildren();
+      }
+
       addMessage(message, true);
+
       localStorage.setItem('isGuestbookSigned', '1');
       updateSignMessage();
     }
@@ -194,14 +210,22 @@
       }
     }
 
-    const container = document.getElementById('messages');
-    const errTemplate = document.getElementById('error-template');
-    const messageTemplate = document.getElementById('message-template');
-
     function render(messages) {
       container.replaceChildren();
 
+      if (!messages.length) {
+        showEmptyMessage();
+
+        return;
+      }
+
       messages.forEach(message => addMessage(message));
+    }
+
+    function showEmptyMessage() {
+      const emptyNode = emptyTemplate.content.cloneNode(true);
+
+      container.appendChild(emptyNode);
     }
 
     function addMessage(message, prepend = false) {

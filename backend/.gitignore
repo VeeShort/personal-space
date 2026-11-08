@@ -3,3 +3,4 @@
 **/obj/
 *.db
 **/publish/
+publish-pi.sh
