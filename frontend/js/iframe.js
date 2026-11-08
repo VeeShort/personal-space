@@ -1,9 +1,9 @@
 const iframe = document.querySelector('iframe[name="content"]');
 const pages = {
   home: 'home.html',
-  movies: 'movies.html',
   about: 'about.html',
   guestbook: 'guestbook.html',
+  // movies: 'movies.html',
   // devlog: 'devlog.html',
   // gallery: 'gallery.html'
 };

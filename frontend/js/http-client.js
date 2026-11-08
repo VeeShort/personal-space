@@ -1,11 +1,12 @@
 class HttpClient {
-  static #apiUrl = 'https://api.roasted-shorts.online/api';
+  // static #apiUrl = 'https://api.roasted-shorts.online/api';
+  static #apiUrl = 'http://localhost:5101/api';
 
   static post({ url, data }) {
     return this.makeRequest({
       method: 'POST',
       url,
-      data: JSON.stringify(data),
+      data,
     });
   }
 

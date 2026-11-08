@@ -26,7 +26,7 @@
   <div id="main-menu" class="frame-border">
     <div class="main-menu__link-container">
       <a id="menu-link-cube" data-locked title="<u̧n̴der̶ c̴o̷nstru̷ctio̶n>" href=""></a>
-      <a id="menu-link-cone" data-locked title="<u̧n̴der̶ c̴o̷nstru̷ctio̶n>" href=""></a>
+      <a id="menu-link-cone" title="The Spire of Whispers" onclick="navigate('guestbook')"></a>
       <a id="menu-link-temple" data-locked title="<u̧n̴der̶ c̴o̷nstru̷ctio̶n>" href=""></a>
       <a id="menu-link-sphere" title="The Sphere of Knowledge" onclick="navigate('about')"></a>
     </div>
@@ -43,6 +43,7 @@
     <img id="menu-img-sphere" src="../assets/img/menu/web_sphere_websafe.png" alt="menu idle">
   </div>
 
+  <script src="../js/navigator.js"></script>
   <script src="../js/menu.js"></script>
   <script>
     const welcomeMsg = document.querySelector('.welcome-message');
@@ -69,13 +70,6 @@
       parent.postMessage({
         type: 'play-audio',
         audio: 'home'
-      });
-    }
-
-    function navigate(page) {
-      parent.postMessage({
-        type: 'iframe-navigation',
-        page,
       });
     }
   </script>

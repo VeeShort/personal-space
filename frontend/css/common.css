@@ -104,3 +104,12 @@ a {
     }
   }
 }
+
+.hidden {
+  display: none;
+}
+
+.navigation-links {
+  display: flex;
+  justify-content: space-between;
+}

@@ -1,0 +1,14 @@
+### Get all reviews
+GET http://localhost:5101/api/guestbook/messages?page=1&pageSize=10
+
+### Create a review
+POST http://localhost:5101/api/guestbook/message
+Content-Type: application/json
+
+{
+  "username": "User",
+  "message": "Hello, nice website :)"
+}
+
+### Delete a review
+DELETE http://localhost:5101/api/guestbook/message/

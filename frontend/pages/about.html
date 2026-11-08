@@ -59,18 +59,12 @@
     </div>
   </div>
 
+  <script src="../js/navigator.js"></script>
   <script>
     parent.postMessage({
       type: 'play-audio',
       audio: 'about',
     });
-
-    function navigate(page) {
-      parent.postMessage({
-        type: 'iframe-navigation',
-        page,
-      });
-    }
   </script>
 </body>
 </html>
