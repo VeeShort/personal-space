@@ -1,0 +1,43 @@
+<div class="mat-shadow-2">
+  <table
+    mat-table
+    [dataSource]="dataSource()"
+    matSort
+  >
+    @for (column of columns(); track $index) {
+      <ng-container matColumnDef="{{ column.header }}">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          {{ column }}
+        </th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.value }}
+        </td>
+      </ng-container>
+    }
+
+    @for (column of actions(); track $index) {
+      <ng-container matColumnDef="Actions">
+        <th mat-header-cell *matHeaderCellDef>
+          {{ column }}
+        </th>
+        <td mat-cell *matCellDef="let row">
+          <button
+            mat-icon-button
+            color="primary"
+            (click)="column.action(row)"
+          >
+            <mat-icon>{{ column.icon }}</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+    }
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns();"></tr>
+  </table>
+
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 25, 100]"
+    aria-label="Select page"
+  ></mat-paginator>
+</div>
