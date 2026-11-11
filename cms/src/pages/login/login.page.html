@@ -1,26 +1,24 @@
-<div class="">
-  <form class="login-form">
-    <mat-form-field appearance="fill">
-      <mat-label>Username</mat-label>
-      <input
-        matInput
-        [formField]="loginForm.username"
-      />
-    </mat-form-field>
-    <mat-form-field appearance="fill">
-      <mat-label>Password</mat-label>
-      <input
-        matInput
-        [formField]="loginForm.password"
-        type="password"
-      />
-    </mat-form-field>
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="onSubmit()"
-    >
-      Login
-    </button>
-  </form>
-</div>
+<form class="login-form" (submit)="onSubmit($event)">
+  <mat-form-field appearance="outline">
+    <mat-label>Username</mat-label>
+    <input
+      matInput
+      [formField]="loginForm.username"
+    />
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input
+      matInput
+      [formField]="loginForm.password"
+      type="password"
+    />
+  </mat-form-field>
+  <button
+    mat-raised-button
+    color="primary"
+
+  >
+    Login
+  </button>
+</form>

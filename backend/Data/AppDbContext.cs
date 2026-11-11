@@ -7,4 +7,5 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
   public DbSet<MovieReview> MoviesReviews { get; set; }
   public DbSet<GuestbookMessage> GuestbookMessages { get; set; }
+  public DbSet<AdminUser> AdminUsers { get; set; }
 }

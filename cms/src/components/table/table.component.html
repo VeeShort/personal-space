@@ -7,19 +7,17 @@
     @for (column of columns(); track $index) {
       <ng-container matColumnDef="{{ column.header }}">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          {{ column }}
+          {{ column.header }}
         </th>
         <td mat-cell *matCellDef="let row">
-          {{ row.value }}
+          {{ column.value(row) }}
         </td>
       </ng-container>
     }
 
     @for (column of actions(); track $index) {
-      <ng-container matColumnDef="Actions">
-        <th mat-header-cell *matHeaderCellDef>
-          {{ column }}
-        </th>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
         <td mat-cell *matCellDef="let row">
           <button
             mat-icon-button
@@ -37,7 +35,7 @@
   </table>
 
   <mat-paginator
-    [pageSizeOptions]="[5, 10, 25, 100]"
+    [pageSizeOptions]="[10, 25, 100]"
     aria-label="Select page"
   ></mat-paginator>
 </div>

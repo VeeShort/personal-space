@@ -1,0 +1,18 @@
+.container {
+  height: 100vh;
+
+  ::ng-deep {
+    .mat-drawer {
+      border-radius: 0;
+    }
+
+    .mat-drawer-content {
+      padding: 16px 30px;
+    }
+
+    .mat-drawer-inner-container {
+      border-right: 1px solid rgba(0, 0, 0, 0.12);
+      box-sizing: border-box;
+    }
+  }
+}

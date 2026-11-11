@@ -1,8 +1,13 @@
 export class Api {
-  private static readonly prefix = '/api';
+  private static readonly prefix = 'http://localhost:5101/api';
 
-  static get login(): string {
-    return this.withPrefix('login');
+  static get auth() {
+    const prefix = 'auth';
+
+    return {
+      login: this.withPrefix(`${prefix}/login`),
+      logout: this.withPrefix(`${prefix}/logout`),
+    };
   }
 
   static get guestbook() {

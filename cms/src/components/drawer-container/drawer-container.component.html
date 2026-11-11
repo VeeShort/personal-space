@@ -1,0 +1,11 @@
+<mat-drawer-container class="container">
+  @if (isAuthorized()) {
+    <mat-drawer mode="side" opened>
+      <app-sidenav />
+    </mat-drawer>
+  }
+
+  <mat-drawer-content>
+    <router-outlet />
+  </mat-drawer-content>
+</mat-drawer-container>

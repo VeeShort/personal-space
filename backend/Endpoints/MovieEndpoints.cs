@@ -72,6 +72,7 @@ public static class MovieEndpoints
       await db.SaveChangesAsync();
 
       return Results.NoContent();
-    });
+    })
+    .RequireAuthorization();
   }
 }

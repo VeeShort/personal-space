@@ -1,8 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ToolbarComponent } from '../components/toolbar/toolbar.component';
+import { DrawerContainerComponent } from '../components/drawer-container/drawer-container.component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [
+    ToolbarComponent,
+    DrawerContainerComponent,
+  ],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

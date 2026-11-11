@@ -1,0 +1,33 @@
+<button
+  matIconButton
+  class="example-icon"
+>
+  <mat-icon>menu</mat-icon>
+</button>
+<mat-nav-list class="nav-list">
+  @for (item of list; track $index) {
+    <a
+      class="list-item"
+      mat-list-item
+      routerLinkActive="active-link"
+      (click)="navigate(item.path)"
+    >
+      <mat-icon>{{ item.icon }}</mat-icon>
+      <span>{{ item.label }}</span>
+    </a>
+  }
+
+  <br>
+  <br>
+
+  @for (item of actions; track $index) {
+    <a
+      class="list-item"
+      mat-list-item
+      (click)="item.action()"
+    >
+      <mat-icon>{{ item.icon }}</mat-icon>
+      <span>{{ item.label }}</span>
+    </a>
+  }
+</mat-nav-list>

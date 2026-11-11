@@ -54,7 +54,7 @@ public static class GuestbookEndpoints
       return Results.Ok(messages);
     });
 
-    group.MapDelete("/messages/{id:guid}", async (
+    group.MapDelete("/message/{id:guid}", async (
       Guid id,
       AppDbContext db
     ) =>
@@ -70,6 +70,7 @@ public static class GuestbookEndpoints
       await db.SaveChangesAsync();
 
       return Results.NoContent();
-    });
+    })
+    .RequireAuthorization();
   }
 }

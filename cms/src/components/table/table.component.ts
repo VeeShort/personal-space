@@ -1,17 +1,18 @@
 import { Component, computed, input } from '@angular/core';
-import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 
 export type TableColumn<T> = {
   header: string;
-  value: string | number;
+  value: (item: T) => string | number;
 };
 
 export type TableRowAction<T> = {
+  icon: string,
   action: (row: T) => void,
-  icon: MatIcon,
 };
 
 @Component({
@@ -22,6 +23,7 @@ export type TableRowAction<T> = {
     MatSortModule,
     MatPaginatorModule,
     MatIconModule,
+    MatButtonModule,
   ],
 })
 export class TableComponent<T> {
@@ -30,6 +32,12 @@ export class TableComponent<T> {
   readonly actions = input<TableRowAction<T>[]>([]);
 
   displayedColumns = computed(() => {
-    return this.columns().map(column => column.header.toLowerCase());
+    const columns = this.columns().map(column => column.header.toLowerCase());
+
+    if (this.actions().length) {
+      columns.push('actions');
+    }
+
+    return columns;
   });
 }
