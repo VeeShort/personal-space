@@ -4,3 +4,4 @@
 *.db
 **/publish/
 publish-pi.sh
+**/artifacts/
