@@ -1,4 +1,3 @@
-using DemoApp.Api.Extensions;
 using Microsoft.AspNetCore.Identity;
 using PersonalSpace.Api.Endpoints;
 using PersonalSpace.Api.Extensions;

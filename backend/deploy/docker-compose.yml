@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    container_name: api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"   # loopback only, reachable by cloudflared on the Pi, not by your LAN
+    env_file: .env
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - DOTNET_gcServer=0       # workstation GC, uses less RAM than the Server GC in your runtimeconfig
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 200
+    volumes:
+      - ./data:/app/data

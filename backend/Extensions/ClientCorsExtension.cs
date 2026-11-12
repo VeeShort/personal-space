@@ -1,4 +1,4 @@
-namespace DemoApp.Api.Extensions;
+namespace PersonalSpace.Api.Extensions;
 
 public static class ClientCorsServiceExtension
 {
@@ -12,10 +12,12 @@ public static class ClientCorsServiceExtension
     {
       options.AddPolicy(policyName, policy =>
       {
-        var clientOrigin = configuration["Client:Origin"]
-            ?? throw new InvalidOperationException("Client:Origin is missing from configuration");
+        var clientOrigins = configuration
+          .GetSection("Client:Origins")
+          .Get<string[]>() ?? [];
 
-        policy.WithOrigins(clientOrigin)
+        policy
+          .WithOrigins(clientOrigins)
           .AllowAnyHeader()
           .AllowAnyMethod()
           .AllowCredentials(); // required for cookie to be sent cross-origin
