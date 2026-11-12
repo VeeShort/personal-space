@@ -1,5 +1,7 @@
+import { environment } from '../environments/environment';
+
 export class Api {
-  private static readonly prefix = 'http://localhost:5101/api';
+  private static readonly prefix = environment.apiUrl;
 
   static get auth() {
     const prefix = 'auth';

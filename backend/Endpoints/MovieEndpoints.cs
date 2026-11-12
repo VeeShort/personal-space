@@ -8,7 +8,7 @@ public static class MovieEndpoints
 {
   public static void MapMovieEndpoints(this WebApplication app)
   {
-    var group = app.MapGroup("/api/movies").WithTags("Movies");
+    var group = app.MapGroup("/movies").WithTags("Movies");
 
     group.MapPost("/review", (
       CreateMovieReviewRequest request,

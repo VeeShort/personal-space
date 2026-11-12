@@ -12,7 +12,7 @@ public static class AuthEndpoints
 {
   public static void MapAuthEndpoints(this WebApplication app)
   {
-    var group = app.MapGroup("/api/auth").WithTags("Auth");
+    var group = app.MapGroup("/auth").WithTags("Auth");
     var hasher = new PasswordHasher<string>();
 
     group.MapPost("/login", async (

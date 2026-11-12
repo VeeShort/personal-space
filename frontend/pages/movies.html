@@ -74,7 +74,7 @@
 
   const apiUrl = 'https://api.roasted-shorts.online';
 
-  fetch(apiUrl + '/api/movies/reviews')
+  fetch(apiUrl + '/movies/reviews')
     .then(response => response.json())
     .then(data => {
       // avoid loading indicator flickering with setTimeout

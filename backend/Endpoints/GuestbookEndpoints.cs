@@ -8,7 +8,7 @@ public static class GuestbookEndpoints
 {
   public static void MapGuestbookEndpoints(this WebApplication app)
   {
-    var group = app.MapGroup("/api/guestbook").WithTags("Guestbook");
+    var group = app.MapGroup("/guestbook").WithTags("Guestbook");
 
     group.MapPost("/message", async (
       CreateGuestbookMessageRequest request,
@@ -25,7 +25,7 @@ public static class GuestbookEndpoints
       db.GuestbookMessages.Add(message);
       await db.SaveChangesAsync();
 
-      return Results.Created($"/api/guestbook/message/{message.Id}", message);
+      return Results.Created($"/guestbook/message/{message.Id}", message);
     });
 
     group.MapGet("/messages", async (

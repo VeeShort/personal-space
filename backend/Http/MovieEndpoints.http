@@ -1,8 +1,8 @@
 ### Get all reviews
-GET http://localhost:5101/api/movies/reviews?page=1&pageSize=10
+GET http://localhost:5101/movies/reviews?page=1&pageSize=10
 
 ### Create a review
-POST http://localhost:5101/api/movies/review
+POST http://localhost:5101/movies/review
 Content-Type: application/json
 
 {
@@ -14,4 +14,4 @@ Content-Type: application/json
 }
 
 ### Delete a review
-DELETE http://localhost:5101/api/movies/review/01a17f2f-efcd-7912-9bb9-b58fd0e4cada
+DELETE http://localhost:5101/movies/review/01a17f2f-efcd-7912-9bb9-b58fd0e4cada
