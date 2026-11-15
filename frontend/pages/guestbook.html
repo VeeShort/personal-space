@@ -6,6 +6,7 @@
   <title>Guestbook</title>
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/theme-ui.css">
+  <link rel="stylesheet" href="../css/nav-sidebar.css">
   <script src="../js/http-client.js"></script>
   <style>
     body {
@@ -103,21 +104,25 @@
     </form>
   </div>
 
-  <div class="container-md">
-    <div class="main-container frame-border panel-content block-centered">
-      <div class="blog-container">
-        <center>
-          <img src="../assets/img/guestbook_heading.png" alt="Guestbook">
-        </center>
-        <p>Welcome to The Spire of Whispers!</p>
-        <img src="../assets/img/guestbook.gif" alt="Guestbook animation">
-        <p id="signed-false">Feel free to <a onclick="showForm()">sign</a> :)</p>
-        <p id="signed-true" class="hidden">Thank you for leaving a whisper!</p>
-      </div>
+  <div class="nav-container">
+    <div id="nav-menu"></div>
 
-      <p>Latest whispers:</p>
-      <div id="messages">
+    <div>
+      <div class="main-container frame-border-image panel-content block-centered">
+        <div class="blog-container">
+          <center>
+            <img src="../assets/img/guestbook_heading.png" alt="Guestbook">
+          </center>
+          <p>Welcome to The Spire of Whispers!</p>
+          <img src="../assets/img/guestbook.gif" alt="Guestbook animation">
+          <p id="signed-false">Feel free to <a onclick="showForm()">sign</a> :)</p>
+          <p id="signed-true" class="hidden">Thank you for leaving a whisper!</p>
+        </div>
 
+        <p>Latest whispers:</p>
+        <div id="messages">
+
+        </div>
       </div>
     </div>
   </div>

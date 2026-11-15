@@ -1,0 +1,31 @@
+#nav-menu {
+  padding: 16px 16px 8px 36px;
+  background-image: url('../assets/img/ui/nav-sidebar.png');
+  background-repeat: repeat-y;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+
+  .nav-button {
+    width: 100%;
+    padding: 8px 0;
+    text-align: center;
+    color: #eee;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-size: 16px;
+    /* background-color: #cccccc38; */
+    text-transform: uppercase;
+    font-weight: 600;
+    transform: rotate(-2deg);
+    text-shadow: -8px 8px #2c2c2c42;
+
+    &:hover {
+      scale: 1.2;
+      transform: rotate(0deg);
+      text-shadow: -14px 14px #2c2c2c1f;
+    }
+  }
+}

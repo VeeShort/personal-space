@@ -4,6 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/theme-ui.css">
+  <link rel="stylesheet" href="../css/nav-sidebar.css">
   <title>Sphere of Knowledge</title>
   <style>
     body {
@@ -13,9 +14,11 @@
   </style>
 </head>
 <body>
-  <div class="container-md">
-    <div class="frame-border panel-content block-centered">
-      <div class="blog-container">
+  <div class="nav-container">
+    <div id="nav-menu"></div>
+
+    <div class="frame-border-image panel-content block-centered scrollbar-content">
+      <div class="blog-container scrollbar-viewport">
         <center>
           <img src="../assets/img/about_heading.png" alt="The spehere of knowledge">
         </center>
@@ -58,14 +61,22 @@
           </a>
         </p>
 
+        <br>
         <center>
           <p>-------------- LATEST UPDATES ----------------</p>
         </center>
+        <br>
 
         <ul class="list">
           <li>
-            <div><b>[NEW]</b>[8 Nov, 2026]</div>
-            <b></b> <a onclick="navigate('guestbook')">Guestbook</a> aka "The Spire of Whisper" is deployed!
+            <div><b>[NEW]</b>[12 Nov, 2026]</div>
+            Some big changes under the hood of the API: Authorization, Cookies, Migrations etc.
+            <br>
+            Added new background images and custom border.
+          </li>
+          <li>
+            <div>[8 Nov, 2026]</div>
+            <a onclick="navigate('guestbook')">Guestbook</a> aka "The Spire of Whisper" is deployed!
             Go check it out and leave a message.
             It is fully reliant on an API that is deployed and running too (yay!), but don't expect it to be up 24/7 though.
             <br>
@@ -76,15 +87,18 @@
             Added some background music, fixed some bugs. Also you can now mute audio by clicking the "Speaker" icon in the top right corner of the screen.
           </li>
         </ul>
-        <p>
-          Stay tuned for more updates
+        <center>
+          Stay tuned for more
+          <br>
+          <br>
           <img src="../assets/img/smiley_face_subtle.gif" alt="smiley face">
-        </p>
+        </center>
       </div>
     </div>
   </div>
 
   <script src="../js/navigator.js"></script>
+  <script src="../js/scrollbar.js"></script>
   <script>
     parent.postMessage({
       type: 'play-audio',

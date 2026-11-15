@@ -7,7 +7,7 @@
   top: 0;
   bottom: 0;
   margin: auto;
-  /* box-sizing: border-box; */
+  box-sizing: content-box;
 
   a {
     cursor: url('../assets/img/cursors/cursor_link_rect.png') 16 16, auto;

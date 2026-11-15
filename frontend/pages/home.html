@@ -16,6 +16,15 @@
     .welcome-message.hidden {
       display: none;
     }
+    #btn-enter {
+      background-image: url('../assets/img/ui/button_enter.png');
+      border: none;
+      box-shadow: 6px 6px rgba(46, 46, 46, 0.705);
+
+      &:hover {
+        box-shadow: 6px 6px rgba(46, 46, 46, 0.705);
+      }
+    }
   </style>
 </head>
 <body>
@@ -34,7 +43,7 @@
       id="btn-enter"
       data-event-block
       onclick="onEnter()"
-    >ENTER</button>
+    ></button>
     <img class="menu-img-enter" data-event-block src="../assets/img/menu/web_default_websafe_blured.png" alt="menu idle blured">
     <img id="menu-img-idle" class="menu-img-active" src="../assets/img/menu/web_default_websafe.png" alt="menu idle">
     <img id="menu-img-cube" src="../assets/img/menu/web_cube_websafe.png" alt="menu idle">
