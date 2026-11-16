@@ -16,14 +16,15 @@
 
     #form-guestbook {
       width: 400px;
-      height: 180px;
+      height: 220px;
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       bottom: 0;
       margin: auto;
-      box-shadow: -10px 10px #00000075;
+      z-index: 999;
+      box-shadow: -20px 20px #00000075;
 
       form {
         display: flex;
@@ -75,14 +76,11 @@
       .username {
         font-weight: 600;
       }
-      .date {
-
-      }
     }
   </style>
 </head>
 <body>
-  <div id="form-guestbook" class="frame-border panel-content hidden">
+  <div id="form-guestbook" class="frame-border-image panel-content hidden">
     <form onsubmit="onFormSubmit(event)">
       <input
         type="text"
@@ -110,19 +108,31 @@
     <div>
       <div class="main-container frame-border-image panel-content block-centered">
         <div class="blog-container">
-          <center>
-            <img src="../assets/img/guestbook_heading.png" alt="Guestbook">
-          </center>
-          <p>Welcome to The Spire of Whispers!</p>
+          <div class="header-twisted">
+            The Spire of Whispers
+          </div>
+
           <img src="../assets/img/guestbook.gif" alt="Guestbook animation">
-          <p id="signed-false">Feel free to <a onclick="showForm()">sign</a> :)</p>
-          <p id="signed-true" class="hidden">Thank you for leaving a whisper!</p>
+          <img src="../assets/img/guestbook_2.gif" alt="Guestbook animation">
+
+          <p>Leave <b>your trace</b> by signing my guestbook! :)</p>
+
+          <p id="signed-false" class="flex-align-center">
+            <span>Feel free to <a onclick="showForm()">sign</a></span>
+            <img src="../assets/img/point_finger.gif">
+          </p>
+
+          <b>
+            <p id="signed-true" class="hidden">You've already signed the guestbook. Thank you!</p>
+          </b>
         </div>
 
-        <p>Latest whispers:</p>
-        <div id="messages">
+        <center>
+          <p>Latest whispers</p>
+        </center>
 
-        </div>
+        <div id="messages"></div>
+
       </div>
     </div>
   </div>

@@ -2,6 +2,7 @@
   padding: 16px 16px 8px 36px;
   background-image: url('../assets/img/ui/nav-sidebar.png');
   background-repeat: repeat-y;
+  background-position: 60px;
   min-width: 280px;
   display: flex;
   flex-direction: column;
@@ -10,21 +11,35 @@
 
   .nav-button {
     width: 100%;
-    padding: 8px 0;
+    padding: 16px 0;
     text-align: center;
     color: #eee;
     cursor: pointer;
     box-sizing: border-box;
     font-size: 16px;
-    /* background-color: #cccccc38; */
     text-transform: uppercase;
     font-weight: 600;
     transform: rotate(-2deg);
     text-shadow: -8px 8px #2c2c2c42;
+    background-image: url('../assets/img/ui/menu-item-1.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    &:nth-child(1) {
+      background-image: url('../assets/img/ui/menu-item-1.png');
+    }
+    &:nth-child(2) {
+      background-image: url('../assets/img/ui/menu-item-2.png');
+      color: #1f1f30;
+    }
+    &:nth-child(3) {
+      background-image: url('../assets/img/ui/menu-item-3.png');
+    }
 
     &:hover {
       scale: 1.2;
-      transform: rotate(0deg);
+      transform: rotate(2deg);
       text-shadow: -14px 14px #2c2c2c1f;
     }
   }

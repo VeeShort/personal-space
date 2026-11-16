@@ -1,11 +1,10 @@
 const iframe = document.querySelector('iframe[name="content"]');
-const iframeNav = document.querySelector('iframe[name="navigation"]');
 const pages = {
   home: 'home.html',
   about: 'about.html',
   guestbook: 'guestbook.html',
   // movies: 'movies.html',
-  // devlog: 'devlog.html',
+  devlog: 'devlog.html',
   // gallery: 'gallery.html'
 };
 
@@ -41,14 +40,6 @@ function loadPageFromUrl() {
 
 function setIframePageUrl(page) {
   iframe.src = './pages/' + (pages[page] || pages.home);
-
-  toggleNavigationMenu(page);
-}
-
-function toggleNavigationMenu(page) {
-  page === 'home'
-    ? iframeNav.classList.add('hidden')
-    : iframeNav.classList.remove('hidden');
 }
 
 window.addEventListener('popstate', loadPageFromUrl);

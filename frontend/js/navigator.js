@@ -11,6 +11,10 @@ const navItems = [
     label: 'The Spire of Whispers',
     page: 'guestbook'
   },
+  {
+    label: 'Devlog',
+    page: 'devlog'
+  }
 ];
 
 function navigate(page) {
@@ -38,6 +42,4 @@ function generateNavMenu() {
   });
 }
 
-(() => {
-  generateNavMenu();
-})();
+generateNavMenu();

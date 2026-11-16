@@ -4,83 +4,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/theme-ui.css">
-  <link rel="stylesheet" href="../css/menu.css">
-  <title>Home</title>
+  <link rel="stylesheet" href="../css/nav-sidebar.css">
+  <title>Sphere of Knowledge</title>
   <style>
-    .welcome-message {
-      margin-top: 60px;
-      color: white;
-      font-size: 24px;
-      text-align: center;
-    }
-    .welcome-message.hidden {
-      display: none;
-    }
-    #btn-enter {
-      background-image: url('../assets/img/ui/button_enter.png');
-      border: none;
-      box-shadow: 6px 6px rgba(46, 46, 46, 0.705);
-
-      &:hover {
-        box-shadow: 6px 6px rgba(46, 46, 46, 0.705);
-      }
+    body {
+      background-image: url('../assets/img/menu/web_default_websafe.png');
+      background-size: cover;
+      background-position: 25%;
     }
   </style>
 </head>
 <body>
-  <p class="welcome-message hidden">
-    <img src="../assets/img/home_heading.png" alt="Welcome, choose your destination">
-  </p>
+  <div class="nav-container">
+    <div id="nav-menu"></div>
 
-  <div id="main-menu" class="frame-border">
-    <div class="main-menu__link-container">
-      <a id="menu-link-cube" data-locked title="<u̧n̴der̶ c̴o̷nstru̷ctio̶n>" href=""></a>
-      <a id="menu-link-cone" title="The Spire of Whispers" onclick="navigate('guestbook')"></a>
-      <a id="menu-link-temple" data-locked title="<u̧n̴der̶ c̴o̷nstru̷ctio̶n>" href=""></a>
-      <a id="menu-link-sphere" title="The Sphere of Knowledge" onclick="navigate('about')"></a>
+    <div class="frame-border-image panel-content block-centered scrollbar-content">
+      <div class="blog-container scrollbar-viewport">
+        <div class="header-twisted">
+          Welcome to my Home Page!
+        </div>
+
+        <center>
+          <img src="../assets/img/welcome.gif" alt="welcome gif">
+          <br>
+          <img src="../assets/img/under_construction.gif" alt="under construction">
+        </center>
+
+        <br>
+
+        <p>
+          Welcome! Thank you for visit my website. It is currently under active development.
+          <br>
+          While you are at it, please <a onclick="navigate('guestbook')">Sign my guestbook</a>.
+        </p>
+        <p>
+          If you want to know about the history of development details, welcome to my <a onclick="navigate('devlog')">Devlog</a>.
+        </p>
+        <p>
+          Or maybe you're just curios what this is <a onclick="navigate('about')">all about</a>
+        </p>
+        <br>
+        <p>
+          <b>Visitor counter</b>, <b>Photo Gallery</b> and <b>More</b> are in the works. Stay tuned.
+        </p>
+
+        <center>
+          <img src="../assets/img/smiley_face_subtle.gif" alt="smiley face">
+        </center>
+      </div>
     </div>
-    <button
-      id="btn-enter"
-      data-event-block
-      onclick="onEnter()"
-    ></button>
-    <img class="menu-img-enter" data-event-block src="../assets/img/menu/web_default_websafe_blured.png" alt="menu idle blured">
-    <img id="menu-img-idle" class="menu-img-active" src="../assets/img/menu/web_default_websafe.png" alt="menu idle">
-    <img id="menu-img-cube" src="../assets/img/menu/web_cube_websafe.png" alt="menu idle">
-    <img id="menu-img-cone" src="../assets/img/menu/web_cone_websafe.png" alt="menu idle">
-    <img id="menu-img-temple" src="../assets/img/menu/web_temple_websafe.png" alt="menu idle">
-    <img id="menu-img-sphere" src="../assets/img/menu/web_sphere_websafe.png" alt="menu idle">
   </div>
 
   <script src="../js/navigator.js"></script>
-  <script src="../js/menu.js"></script>
+  <script src="../js/scrollbar.js"></script>
   <script>
-    const welcomeMsg = document.querySelector('.welcome-message');
-
-    if (!window.top.appState.isMenuBlocked) {
-      removeMenuBlock();
-    }
-
-    function onEnter() {
-      removeMenuBlock();
-
-      window.top.appState.isMenuBlocked = false;
-    }
-
-    function removeMenuBlock() {
-      const menuBlocks = document.querySelectorAll('[data-event-block]');
-
-      menuBlocks.forEach(el => {
-        el.remove();
-      });
-
-      welcomeMsg.classList.remove('hidden');
-
-      parent.postMessage({
-        type: 'play-audio',
-        audio: 'home'
-      });
-    }
+    // parent.postMessage({
+    //   type: 'play-audio',
+    //   audio: 'guestbook',
+    // });
   </script>
 </body>
 </html>
