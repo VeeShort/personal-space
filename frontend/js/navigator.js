@@ -4,11 +4,11 @@ const navItems = [
     page: 'home',
   },
   {
-    label: 'The Sphere of Knowledge',
+    label: 'About',
     page: 'about'
   },
   {
-    label: 'The Spire of Whispers',
+    label: 'Guestbook',
     page: 'guestbook'
   },
   {

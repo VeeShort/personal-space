@@ -105,34 +105,31 @@
   <div class="nav-container">
     <div id="nav-menu"></div>
 
-    <div>
-      <div class="main-container frame-border-image panel-content block-centered">
-        <div class="blog-container">
-          <div class="header-twisted">
-            The Spire of Whispers
-          </div>
-
-          <img src="../assets/img/guestbook.gif" alt="Guestbook animation">
-          <img src="../assets/img/guestbook_2.gif" alt="Guestbook animation">
-
-          <p>Leave <b>your trace</b> by signing my guestbook! :)</p>
-
-          <p id="signed-false" class="flex-align-center">
-            <span>Feel free to <a onclick="showForm()">sign</a></span>
-            <img src="../assets/img/point_finger.gif">
-          </p>
-
-          <b>
-            <p id="signed-true" class="hidden">You've already signed the guestbook. Thank you!</p>
-          </b>
+    <div class="main-container frame-border-image panel-content block-centered scrollbar-content">
+      <div class="blog-container scrollbar-viewport">
+        <div class="header-twisted">
+          Guestbook
         </div>
+
+        <img src="../assets/img/guestbook.gif" alt="Guestbook animation">
+        <img src="../assets/img/guestbook_2.gif" alt="Guestbook animation">
+
+        <p>Leave <b>your trace</b> by signing my guestbook! :)</p>
+
+        <p id="signed-false" class="flex-align-center">
+          <span>Feel free to <a onclick="showForm()">sign</a></span>
+          <img src="../assets/img/point_finger.gif">
+        </p>
+
+        <b>
+          <p id="signed-true" class="hidden">You've already signed the guestbook. Thank you!</p>
+        </b>
 
         <center>
           <p>Latest whispers</p>
         </center>
 
         <div id="messages"></div>
-
       </div>
     </div>
   </div>
