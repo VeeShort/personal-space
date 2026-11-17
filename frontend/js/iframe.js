@@ -3,6 +3,7 @@ const pages = {
   home: 'home.html',
   about: 'about.html',
   guestbook: 'guestbook.html',
+  buttons: 'buttons.html',
   // movies: 'movies.html',
   devlog: 'devlog.html',
   // gallery: 'gallery.html'

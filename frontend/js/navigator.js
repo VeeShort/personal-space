@@ -12,6 +12,10 @@ const navItems = [
     page: 'guestbook'
   },
   {
+    label: 'Buttons',
+    page: 'buttons',
+  },
+  {
     label: 'Devlog',
     page: 'devlog'
   }

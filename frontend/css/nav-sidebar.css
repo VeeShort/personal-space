@@ -29,7 +29,7 @@
     &:nth-child(1) {
       background-image: url('../assets/img/ui/menu-item-1.png');
     }
-    &:nth-child(2) {
+    &:nth-child(2), &:nth-child(4) {
       background-image: url('../assets/img/ui/menu-item-2.png');
       color: #1f1f30;
     }
