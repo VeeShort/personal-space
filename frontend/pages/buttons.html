@@ -12,6 +12,21 @@
       background-size: cover;
       background-position: 25%;
     }
+    .copy-button-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .button {
+        width: 134px;
+        height: 42px;
+      }
+
+      textarea {
+        width: 100%;
+        resize: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -24,7 +39,16 @@
           Buttons, buttons everywhere!
         </div>
 
-        <p>Feel free to add my button to your website :)</p>
+        <p>Feel free to add my button to your website. Please no hotlinking.</p>
+
+        <div class="copy-button-container">
+          <button
+            class="button"
+            onclick="copyMyButtonCode(event)"
+          >Copy to clipboard</button>
+          <textarea><a href="https://skytown.neocities.org/" target="_blank"><img src="../assets/buttons/my_button.png" alt="SkyTown button"></a>
+          </textarea>
+        </div>
 
         <center>
           <h2>My Buttons</h2>
@@ -39,7 +63,9 @@
           <h2>Other Buttons</h2>
         </center>
         <div>
-          no buttons yet :(
+          <a href="https://sidneyscape.space/">
+            <img src="https://sidneyscape.space/sidneyscape-button.gif">
+          </a>
         </div>
       </div>
     </div>
@@ -47,5 +73,28 @@
 
   <script src="../js/navigator.js"></script>
   <script src="../js/scrollbar.js"></script>
+  <script>
+    async function copyMyButtonCode(event) {
+      event.preventDefault();
+
+      const code = `
+        <a href="https://skytown.neocities.org/" target="_blank">
+          <img src="../assets/buttons/my_button.png" alt="SkyTown button">
+        </a>
+      `;
+
+      const originalText = event.target.textContent;
+      let timeout;
+
+      await navigator.clipboard.writeText(code);
+
+      event.target.textContent = 'Copied!';
+
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        event.target.textContent = originalText;
+      }, 2000);
+    }
+  </script>
 </body>
 </html>

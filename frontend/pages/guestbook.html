@@ -194,8 +194,8 @@
       const message = await HttpClient.post({
         url: '/guestbook/message',
         data: {
-          username: (formData.get('message') ?? '').trim(),
-          message: (formData.get('username') ?? '').trim()
+          username: (formData.get('username') ?? '').trim(),
+          message: (formData.get('message') ?? '').trim()
         },
       });
 
