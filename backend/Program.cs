@@ -13,6 +13,8 @@ builder.Services.AddValidation();
 builder.Services.AddAuthenticationAndCookie(builder.Environment);
 builder.Services.AddAuthorization();
 builder.Services.AddSingleton<IPasswordHasher<string>, PasswordHasher<string>>();
+builder.Services.AddMemoryCache();
+builder.Services.AddScoped<VisitorCounter>();
 
 var app = builder.Build();
 
@@ -24,6 +26,7 @@ using (var scope = app.Services.CreateScope())
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseForwardedHeaders();
 
 app.UseCors(corsPolicyName);
 app.UseHttpsRedirection();
@@ -32,5 +35,6 @@ app.UseHttpsRedirection();
 app.MapAuthEndpoints();
 app.MapGuestbookEndpoints();
 app.MapMovieEndpoints();
+app.MapVisitEndpoints();
 
 app.Run();

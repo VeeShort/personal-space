@@ -85,6 +85,20 @@ namespace PersonalSpace.Api.Migrations
 
                     b.ToTable("MoviesReviews");
                 });
+
+            modelBuilder.Entity("PersonalSpace.Api.Models.Visitor", b =>
+                {
+                    b.Property<string>("IpHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("FirstSeenUtc")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("IpHash");
+
+                    b.ToTable("Visitors");
+                });
 #pragma warning restore 612, 618
         }
     }

@@ -1,0 +1,5 @@
+### Make count
+POST http://localhost:5101/visit/
+
+### Get number of visits
+GET http://localhost:5101/visit/stats
