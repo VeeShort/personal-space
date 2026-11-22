@@ -19,6 +19,7 @@ public static class GuestbookEndpoints
       {
         Username = string.IsNullOrWhiteSpace(request.Username) ? "Anonymous" : request.Username,
         Message = request.Message,
+        Website = string.IsNullOrWhiteSpace(request.Username) ? "" : request.Website,
         CreatedAt = DateTime.UtcNow,
       };
 

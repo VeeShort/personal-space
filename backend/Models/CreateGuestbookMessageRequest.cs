@@ -9,4 +9,7 @@ public class CreateGuestbookMessageRequest
 
   [Required, StringLength(255)]
   public string Message { get; set; } = "";
+
+  [StringLength(128)]
+  public string Website { get; set; } = "";
 }
