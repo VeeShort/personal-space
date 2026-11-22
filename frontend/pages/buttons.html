@@ -27,12 +27,15 @@
         resize: none;
       }
     }
+    .buttons-container {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
   <div class="nav-container">
-    <div id="nav-menu"></div>
-
     <div class="frame-border-image panel-content block-centered scrollbar-content">
       <div class="blog-container scrollbar-viewport">
         <div class="header-twisted">
@@ -62,9 +65,13 @@
         <center>
           <h2>Other Buttons</h2>
         </center>
-        <div>
-          <a href="https://sidneyscape.space/">
+
+        <div class="buttons-container">
+          <a href="https://sidneyscape.space" target="_blank">
             <img src="https://sidneyscape.space/sidneyscape-button.gif">
+          </a>
+          <a href="https://not-quaden-network.neocities.org" target="_blank">
+            <img src="../assets/buttons/notquadennetwork-button.png" alt="NotQuadenNetwork button">
           </a>
         </div>
       </div>

@@ -1,0 +1,41 @@
+.stats-container {
+  position: absolute;
+  bottom: -20px;
+  left: 20px;
+  width: 256px;
+  height: 256px;
+
+  img,
+  #stats {
+    position: absolute;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    object-fit: contain;
+  }
+
+  #stats {
+    top: -10px;
+    position: absolute;
+    width: 190px;
+    height: 156px;
+    box-sizing: border-box;
+
+    transform-origin: 0 0;
+    transform: matrix3d(1.24116, -0.03364, 0, 0.0019201,
+      0.34731, 1.33085, 0, 0.0013123,
+      0, 0, 1, 0,
+      82.98, 53.85, 0, 1);
+
+    background: #333;
+    color: greenyellow;
+    padding: 8px;
+    overflow: hidden;
+
+    .stats-row.center {
+      text-align: center;
+    }
+  }
+}

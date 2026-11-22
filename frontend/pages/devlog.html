@@ -23,8 +23,6 @@
 </head>
 <body>
   <div class="nav-container">
-    <div id="nav-menu"></div>
-
     <div class="frame-border-image panel-content block-centered scrollbar-content">
       <div class="blog-container scrollbar-viewport">
         <div class="header-twisted">
@@ -36,7 +34,15 @@
 
         <ul class="list">
           <li>
-            <div>[17 Nov, 2026] <b>latest</b></div>
+            <div>[22 Nov, 2026] <b>latest</b></div>
+            - Added custom API for unique visitor counter. Now each visitor's IP-address is stored as a hash in database so no EU private data storage laws are violated and "count" is being returned when calling GET "/visit/stats".
+            <br>
+            - Added a sidepane on the right with a stats monitor. At the moment it will show only unique visits.
+            <br>
+            - Major redesign and structure update of web pages. Now instead of rendering whole page in an iframe, only the content is rendered there without sidepanes.
+          </li>
+          <li>
+            <div>[17 Nov, 2026]</div>
             - Links that open a page in new tab now have an arrow so it is clear they open a new tab (UX++)
             <br>
             - Added "wiggle" animations for navigation buttons. They wiggle now!

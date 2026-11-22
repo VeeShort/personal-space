@@ -141,7 +141,6 @@ a {
 
 .nav-container {
   background-repeat: repeat-y;
-  width: 1024px;
   display: flex;
   position: absolute;
   top: 0;
@@ -149,10 +148,15 @@ a {
   bottom: 0;
   right: 0;
   margin: 0 auto;
-  padding: 60px 0;
 }
 
 .flex-align-center {
   display: flex;
   align-items: center;
+}
+
+@media screen and (width <= 1440px) {
+  .main {
+    padding-right: 160px!important;
+  }
 }

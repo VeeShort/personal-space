@@ -1,0 +1,13 @@
+#sidepane {
+  position: relative;
+  min-width: 140px;
+  height: 100%;
+  background-image: url('../assets/img/ui/sidepane.png');
+  background-size: 140px;
+
+  .stats-monitor {
+    position: absolute;
+    bottom: 0;
+    left: 60px;
+  }
+}

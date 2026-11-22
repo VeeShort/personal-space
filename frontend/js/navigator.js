@@ -31,19 +31,3 @@ function navigate(page) {
     type: 'stop-audio',
   });
 }
-
-function generateNavMenu() {
-  const container = document.getElementById('nav-menu');
-
-  navItems.forEach(item => {
-    const nav = document.createElement('div');
-
-    nav.classList.add('nav-button');
-    nav.textContent = item.label;
-    nav.onclick = () => navigate(item.page);
-
-    container.appendChild(nav);
-  });
-}
-
-generateNavMenu();

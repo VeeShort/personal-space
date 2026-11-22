@@ -1,6 +1,6 @@
 class HttpClient {
-  static #apiUrl = 'https://api.roasted-shorts.online';
-  // static #apiUrl = 'http://localhost:5101';
+  // static #apiUrl = 'https://api.roasted-shorts.online';
+  static #apiUrl = 'http://localhost:5101';
 
   static post({ url, data }) {
     return this.makeRequest({
@@ -45,6 +45,10 @@ class HttpClient {
 
       if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`);
+      }
+
+      if (response.status === 204) {
+        return null;
       }
 
       return await response.json();

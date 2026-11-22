@@ -6,12 +6,33 @@
   <link rel="stylesheet" href="./css/common.css">
   <link rel="stylesheet" href="./css/theme-ui.css">
   <link rel="stylesheet" href="./css/menu.css">
+  <link rel="stylesheet" href="./css/nav-sidebar.css">
+  <link rel="stylesheet" href="./css/sidepane.css">
+  <link rel="stylesheet" href="./css/stats.css">
   <link rel="shortcut icon" href="./assets/img/favicon.png" type="image/png">
   <script defer src="./js/audio.js"></script>
   <style>
+    body {
+      background-image: url('./assets/img/view-above-the-clouds.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: bottom;
+
+      &::before {
+        content: '';
+        position: absolute;
+        background-color: pink;
+        opacity: 0.3;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+    }
     iframe[name="content"] {
       display: block;
       width: 100%;
+      max-width: 700px;
       height: 100%;
     }
     #rotating-pc {
@@ -20,7 +41,7 @@
       right: 24px;
     }
     .under-construction {
-      background-image: url("./assets/img/space-bg.jpg");
+      background-image: url('./assets/img/space-bg.jpg');
       background-size: 256px 256px;
 
       img {
@@ -50,20 +71,34 @@
       height: 128px;
       image-rendering: auto;
     }
+
+    .main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+      padding: 60px 30px;
+    }
+
+    #skytown-gif {
+      width: 100%;
+      margin-top: calc(35px * 4);
+    }
   </style>
 </head>
 <body>
-  <!-- <div class="under-construction full-size-cover">
-    <center style="color: #ccc">
-      <br>
-      <h2>This page is currently under construction, please come back a bit later :)</h2>
-    </center>
-    <img src="./assets/img/under_construction.gif" alt="under construction gif">
-  </div> -->
+  <div class="main">
+    <div id="nav-menu">
+      <div class="nav-buttons-container">
+        <div class="nav-button" onclick="navigate('home')">Home</div>
+        <div class="nav-button" onclick="navigate('about')">About</div>
+        <div class="nav-button" onclick="navigate('guestbook')">Guestbook</div>
+        <div class="nav-button" onclick="navigate('buttons')">Buttons</div>
+        <div class="nav-button" onclick="navigate('devlog')">Devlog</div>
+      </div>
+    </div>
 
-  <!-- <img id="header-img" src="./assets/img/ui/header-bg.png"> -->
-
-  <div class="iframe-content-container">
     <iframe
       name="content"
       src="./pages/home.html"
@@ -89,11 +124,21 @@
         >
       </button>
     </div>
+
+    <div id="sidepane">
+      <img id="skytown-gif" src="./assets/img/skytown-animation.gif" alt="SkyTown gif">
+
+      <div class="stats-container">
+        <div id="stats"></div>
+        <img src="./assets/img/ui/monitor.png" alt="Stats Monitor">
+      </div>
+    </div>
   </div>
 
   <!-- <a href="https://www.linkedin.com/in/veeshort/" target="_blank" title="My LinkedIn page">
     <img id="rotating-pc" src="./assets/img/computer_rotate.gif" alt="rotating computer pic">
   </a> -->
+  <script src="./js/navigator.js"></script>
 </body>
 <script>
   window.appState = {
@@ -102,4 +147,9 @@
 </script>
 <script src="./js/iframe.js"></script>
 <script src="./js/controls.js"></script>
+<script src="./js/http-client.js"></script>
+<script>
+  HttpClient.post({ url: '/visit' });
+</script>
+<script src="./js/stats.js"></script>
 </html>
