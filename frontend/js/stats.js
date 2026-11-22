@@ -49,7 +49,7 @@
       row.classList.add('center');
     }
 
-    row.textContent = `${stat.label}${stat.separator}${stat.value}`;
+    row.textContent = `${stat.label}${stat.separator || ' '}${stat.value}`;
 
     statsContainer.appendChild(row);
   }
