@@ -1,4 +1,6 @@
 (async () => {
+  await sendVisit();
+
   const statsContainer = document.getElementById('stats');
 
   if (!statsContainer) {
@@ -52,5 +54,18 @@
     row.textContent = `${stat.label}${stat.separator || ' '}${stat.value}`;
 
     statsContainer.appendChild(row);
+  }
+
+  async function sendVisit() {
+    if (sessionStorage.getItem('visited') === 'true') {
+      return;
+    }
+
+    try {
+      await HttpClient.post({ url: '/visit' });
+      sessionStorage.setItem('visited', 'true');
+    } catch {
+      return;
+    }
   }
 })();

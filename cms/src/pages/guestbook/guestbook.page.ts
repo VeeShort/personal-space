@@ -29,6 +29,10 @@ export class GuestbookPage {
       value: (item) => item.message,
     },
     {
+      header: 'website',
+      value: (item) => item.website,
+    },
+    {
       header: 'created at',
       value: (item) => new Date(item.createdAt).toDateString(),
     },
