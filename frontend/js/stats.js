@@ -79,9 +79,9 @@
       const column = document.createElement('div');
 
       column.classList.add('stats-column');
-      column.style.height = `${(max / visitsPerDay) * 100}%`;
 
       if (visitsPerDay) {
+        column.style.height = `${(visitsPerDay / max) * 100}%`;
         column.textContent = visitsPerDay;
       } else {
         column.classList.add('stats-zero');
