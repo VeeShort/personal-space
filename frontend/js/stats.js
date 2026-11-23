@@ -8,38 +8,34 @@
     return;
   }
 
-  const stats = await getStats();
+  try {
+    const { count, lastWeek } = await HttpClient.get({ url: '/visit/stats' });
+    const stats = getStats(count);
 
-  stats.forEach(stat => {
-    generateStatsRow(stat);
-  });
+    stats.reverse().forEach(stat => {
+      generateStatsRow(stat);
+    });
 
-  async function getStats() {
-    try {
-      const { count } = await HttpClient.get({ url: '/visit/stats' });
+    generateGraph(lastWeek);
 
-      return [
-        {
-          label: '### STATS ###',
-          value: '',
-          separator: '',
-          center: true,
-        },
-        {
-          label: 'Visits',
-          value: count,
-          separator: ': '
-        }
-      ];
-    } catch(err) {
-      console.error(err);
+  } catch(err) {
+    console.error(err);
 
-      return [{
-        label: 'Server not responding',
-        value: 'X_X',
-        center: true,
-      }];
-    }
+    generateStatsRow({
+      label: 'Server not responding',
+      value: 'X_X',
+      center: true,
+    });
+  }
+
+  function getStats(count) {
+    return [
+      {
+        label: 'Total visits',
+        value: count,
+        separator: ': '
+      }
+    ];
   }
 
   function generateStatsRow(stat) {
@@ -53,7 +49,46 @@
 
     row.textContent = `${stat.label}${stat.separator || ' '}${stat.value}`;
 
-    statsContainer.appendChild(row);
+    statsContainer.prepend(row);
+  }
+
+  function generateGraph(weekStats) {
+    const graphContainer = document.getElementById('stats-graph');
+    const graphArr = new Array(7).fill(0);
+    const today = (new Date).setHours(0, 0, 0, 0);
+
+    weekStats.forEach(dateStr => {
+      const date = new Date(dateStr);
+
+      date.setHours(0, 0, 0, 0);
+
+      const daysAgo = (today - date) / (1000 * 60 * 60 * 24);
+
+      graphArr[graphArr.length - daysAgo - 1] += 1;
+    });
+
+    let max = 0;
+
+    graphArr.forEach(visitsPerDay => {
+      if (max < visitsPerDay) {
+        max = visitsPerDay;
+      }
+    });
+
+    graphArr.forEach(visitsPerDay => {
+      const column = document.createElement('div');
+
+      column.classList.add('stats-column');
+      column.style.height = `${(max / visitsPerDay) * 100}%`;
+
+      if (visitsPerDay) {
+        column.textContent = visitsPerDay;
+      } else {
+        column.classList.add('stats-zero');
+      }
+
+      graphContainer.append(column);
+    });
   }
 
   async function sendVisit() {

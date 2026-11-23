@@ -38,4 +38,32 @@
       text-align: center;
     }
   }
+
+  #stats-graph {
+    margin-top: 12px;
+    height: 100px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 3px;
+    border: 1px solid greenyellow;
+    padding: 3px;
+
+    .stats-column {
+      width: 100%;
+      background-color: greenyellow;
+      color: #000;
+      text-align: center;
+      font-size: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+
+      &.stats-zero {
+        background-color: palevioletred;
+        height: 2px;
+      }
+    }
+  }
 }
