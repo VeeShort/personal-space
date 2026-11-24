@@ -13,7 +13,7 @@
     const stats = getStats(count);
 
     stats.reverse().forEach(stat => {
-      generateStatsRow(stat);
+     generateStatsRow(stat);
     });
 
     generateGraph(lastWeek);
