@@ -58,21 +58,21 @@
     const graphArr = new Array(7).fill(0);
     const today = (new Date).setHours(0, 0, 0, 0);
 
-    weekStats.forEach(dateStr => {
+    weekStats.forEach(({ date: dateStr, count }) => {
       const date = new Date(dateStr);
 
       date.setHours(0, 0, 0, 0);
 
       const daysAgo = (today - date) / (1000 * 60 * 60 * 24);
 
-      graphArr[graphArr.length - daysAgo - 1] += 1;
+      graphArr[graphArr.length - daysAgo - 1] = count;
     });
 
     let max = 0;
 
-    graphArr.forEach(visitsPerDay => {
-      if (max < visitsPerDay) {
-        max = visitsPerDay;
+    weekStats.forEach(({ count }) => {
+      if (max < count) {
+        max = count;
       }
     });
 
