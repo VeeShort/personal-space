@@ -62,6 +62,20 @@ namespace PersonalSpace.Api.Migrations
                     b.ToTable("GuestbookMessages");
                 });
 
+            modelBuilder.Entity("PersonalSpace.Api.Models.Hit", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("SeenAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Hits");
+                });
+
             modelBuilder.Entity("PersonalSpace.Api.Models.MovieReview", b =>
                 {
                     b.Property<Guid>("Id")

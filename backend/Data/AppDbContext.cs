@@ -9,4 +9,5 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
   public DbSet<GuestbookMessage> GuestbookMessages { get; set; }
   public DbSet<AdminUser> AdminUsers { get; set; }
   public DbSet<Visitor> Visitors { get; set; }
+  public DbSet<Hit> Hits { get; set; }
 }
