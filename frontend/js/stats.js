@@ -1,5 +1,6 @@
 (async () => {
   await sendVisit();
+  await sendHit();
 
   const statsContainer = document.getElementById('stats');
 
@@ -9,7 +10,7 @@
   }
 
   try {
-    const { count, lastWeek } = await HttpClient.get({ url: '/visit/stats' });
+    const { count, lastWeek } = await HttpClient.get({ url: '/hit' });
     const stats = getStats(count);
 
     stats.reverse().forEach(stat => {
@@ -31,7 +32,7 @@
   function getStats(count) {
     return [
       {
-        label: 'Total visits',
+        label: 'ALL TIME HITS',
         value: count,
         separator: ': '
       }
@@ -99,6 +100,19 @@
     try {
       await HttpClient.post({ url: '/visit' });
       sessionStorage.setItem('visited', 'true');
+    } catch {
+      return;
+    }
+  }
+
+  async function sendHit() {
+    if (sessionStorage.getItem('hit-sent') === 'true') {
+      return;
+    }
+
+    try {
+      await HttpClient.post({ url: '/hit' });
+      sessionStorage.setItem('hit-sent', 'true');
     } catch {
       return;
     }

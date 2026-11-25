@@ -14,6 +14,9 @@ class YtController {
     '1yMozrDEqbg',
     'eyd51lvu3xw',
     'zW3j-VBEVT8',
+    'PlQPByKhhrg',
+    'JpprlLkFycI',
+    'cvvd-9azD1M',
   ];
   static lastIdPlayed;
 
@@ -29,7 +32,7 @@ class YtController {
     this.player = new YT.Player(this.iframeId, {
       events: {
         onReady: (event) => this.onPlayerReady(event),
-        onStageChange: (event) => this.onPlayerStateChange(event),
+        onStateChange: (event) => this.onPlayerStateChange(event),
         onAutoplayBlocked: () => console.warn('[YtController] Autoplay blocked'),
       }
     });
@@ -37,6 +40,7 @@ class YtController {
 
   static onPlayerReady(event) {
     this.player.pauseVideo();
+    this.player.setVolume(70);
     this.player.mute();
     this.player.unloadModule('captions');
     this.player.unloadModule('cc');
@@ -44,21 +48,17 @@ class YtController {
 
   static onPlayerStateChange(event) {
     switch (event.data) {
-      case YT.PlayerState.PLAYING:
-        console.log('Playing');
-        break;
-
-      case YT.PlayerState.PAUSED:
-        console.log('Paused');
-        break;
-
       case YT.PlayerState.ENDED:
-        toggleVideo();
+        this.toggleVideo();
         break;
+      // case YT.PlayerState.PLAYING:
+      //   break;
 
-      case YT.PlayerState.BUFFERING:
-        console.log('Buffering');
-        break;
+      // case YT.PlayerState.PAUSED:
+      //   break;
+
+      // case YT.PlayerState.BUFFERING:
+      //   break;
     }
   }
 
