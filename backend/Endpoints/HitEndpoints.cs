@@ -13,11 +13,24 @@ public static class HitEndpoints
     group.MapPost("/", async (HttpContext ctx, CancellationToken ct, AppDbContext db) => {
       if (ctx.Connection.RemoteIpAddress is { } ip)
       {
-        await db.Hits.AddAsync(new Hit
+        var dateToday = DateOnly.FromDateTime(DateTime.UtcNow);
+        var todaysHit = await db.Hits.FirstOrDefaultAsync(h => h.Date == dateToday, ct);
+
+        if (todaysHit == null)
         {
-          SeenAtUtc = DateTime.UtcNow
-        });
-        await db.SaveChangesAsync();
+          await db.Hits.AddAsync(new Hit
+            {
+              Date = dateToday,
+              Count = 1
+            },
+            ct
+          );
+        } else
+        {
+          todaysHit.Count++;
+        }
+
+        await db.SaveChangesAsync(ct);
       }
 
       return Results.NoContent();
@@ -25,14 +38,13 @@ public static class HitEndpoints
 
     group.MapGet("/", async (CancellationToken ct, AppDbContext db) =>
     {
-      var sevenDaysAgo = DateTime.UtcNow.AddDays(-7);
+      var sevenDaysAgo = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-7));
 
       return new {
-        count = await db.Hits.CountAsync(ct),
+        count = await db.Hits.SumAsync(h => h.Count, ct),
         lastWeek = await db.Hits
-          .Where(v => v.SeenAtUtc >= sevenDaysAgo)
-          .Select(v => v.SeenAtUtc)
-          .ToListAsync()
+          .Where(h => h.Date >= sevenDaysAgo)
+          .ToListAsync(ct)
       };
     });
   }

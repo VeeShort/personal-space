@@ -64,14 +64,13 @@ namespace PersonalSpace.Api.Migrations
 
             modelBuilder.Entity("PersonalSpace.Api.Models.Hit", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("SeenAtUtc")
+                    b.Property<DateOnly>("Date")
                         .HasColumnType("TEXT");
 
-                    b.HasKey("Id");
+                    b.Property<int>("Count")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Date");
 
                     b.ToTable("Hits");
                 });
