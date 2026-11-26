@@ -1,1 +1,11 @@
 <h1>Dashboard</h1>
+
+<h2>Visits</h2>
+Total: {{ visits().count }}
+<br>
+Last 7 days: {{ visits().lastWeek.length }}
+
+<h2>Hits</h2>
+Total: {{ hits().count }}
+<br>
+Last 7 days: {{ hitsLastWeek() }}

@@ -36,11 +36,11 @@ export class SidenavComponent {
   private readonly authService = inject(AuthService);
 
   readonly list: NavItem[] = [
-    // {
-    //   label: 'Dashboard',
-    //   icon: 'dashboard',
-    //   path: route.Dashboard,
-    // },
+    {
+      label: 'Dashboard',
+      icon: 'dashboard',
+      path: route.Dashboard,
+    },
     {
       label: 'Guestbook',
       icon: 'book',

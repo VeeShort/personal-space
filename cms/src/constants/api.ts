@@ -22,6 +22,22 @@ export class Api {
     }
   }
 
+  static get visit() {
+    const prefix = 'visit';
+
+    return {
+      stats: this.withPrefix(`${prefix}/stats`)
+    }
+  }
+
+  static get hit() {
+    const prefix = 'hit';
+
+    return {
+      stats: this.withPrefix(`${prefix}/`)
+    }
+  }
+
   private static withPrefix(route: string): string {
     return `${this.prefix}/${route}`;
   }
