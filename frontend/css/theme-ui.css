@@ -51,6 +51,7 @@
 
   .scrollbar-viewport {
     padding: 15px;
+    padding-right: 30px;
     height: 100%;
     overflow-y: auto;
 

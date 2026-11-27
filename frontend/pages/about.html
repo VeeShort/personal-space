@@ -5,6 +5,25 @@
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/theme-ui.css">
   <link rel="stylesheet" href="../css/nav-sidebar.css">
+  <style>
+    .image {
+      width: 128px;
+      height: 128px;
+      image-rendering: pixelated;
+    }
+
+    #avatar {
+      float: left;
+      margin-right: 18px;
+      margin-bottom: 12px;
+      margin-top: 16px;
+    }
+    #raspberry {
+      float: right;
+      margin-left: 18px;
+      margin-bottom: 12px;
+    }
+  </style>
 </head>
 <body>
   <div class="nav-container">
@@ -14,20 +33,50 @@
           About
         </div>
 
+        <img
+          id="avatar"
+          class="image"
+          src="../assets/img/avatar_pro.png"
+          alt="Me"
+          title="Yours truly"
+        >
         <p>
-          Welcome to the About page.
-        </p>
-        <p>
-          Here you can find some info about this website and some other random related stuff.
+          Hi, I'm <b>Vlad</b>. Welcome to my SkyTown!
           <br>
-          The website is currently <b>in active development</b>. Expect bugs.
+          I enjoy web/software development and been doing it for more that 10 years.
+          <br>
+            My journey started with writing HTML and barely understanding JavaScript. Today, I'm a Senior Software Engineer.
+          <br>
         </p>
         <p>
-          This site is a personal project of mine that should help me learn
-          <a href="https://dotnet.microsoft.com/en-us/" target="_blank">.NET</a> by making and
-          <a href="https://en.wikipedia.org/wiki/Self-hosting_(network)" target="_blank">self-hosting</a> an API on
-          <a href="https://www.raspberrypi.com/" target="_blank">Raspberry Pi 4</a>.
-          Currently basic API app is already being self-hosted at home!
+          This website is a personal project that I'm developing to improve my skills across the full spectrum of full-stack development, from system design and software architecture to production deployment and ongoing maintenance.
+        </p>
+        <img
+          id="raspberry"
+          class="image"
+          src="../assets/img/raspberry-server.png"
+          alt="Raspberry Pi 4"
+          title="Self-hosted server"
+        >
+        <p>
+          The main "feature", if you will, of this project is self-hosted <a href="https://dotnet.microsoft.com/en-us/" target="_blank">.NET 10</a> API on <a href="https://www.raspberrypi.com/" target="_blank">Raspberry Pi 4</a>.
+          <br>
+          The website itself is hosted at <a href="https://neocities.org" target="_blank">neocities.org</a> and API is available on the web via Cloudflare Tunnel.
+          So every dynamic data you see here is being served from and to Pi's local database. That means that <a onclick="navigate('guestbook')">Guestbook</a>, Visit/Hit monitor are 100% custom built using .NET 10 and JavaScript.
+          <br>
+          Don't worry, no personal data is being stored there or anywhere on the Pi.
+        </p>
+        <p>
+          There is also a CMS app I've made in Angular 22 and Angular Material with some basic pages, but it is not publicly available at this moment. It is hosted on the Pi too.
+        </p>
+        <p>
+          So yeah, this is pretty much it. In today's world filled with AI this project is a breath of fresh air for me.
+        </p>
+        <p>
+          Feel free to browse the website even though there's not much to see at the moment :)
+        </p>
+        <p>
+          The website is currently <b>in active development</b>. Expect bugs.
         </p>
         <center>
           <a href="https://www.raspberrypi.com/" target="_blank">
@@ -47,12 +96,15 @@
           All background and menu images were made with Bryce3D (not anymore). Basically every design element was made in <a href="https://aseprite.org/" target="_blank">Aseprite</a>.
         </p>
         <p>
-          Have any questions/suggestions? Feel free to contact me:
+          Have any questions/suggestions related to this website? Feel free to contact me:
           <br>
           <img src="../assets/img/mail_cat.gif" alt="email me cat">
           <a href="mailto:contact.skytown.today@protonmail.com">
             &lt;contact.skytown.today@protonmail.com&gt;
           </a>
+        </p>
+        <p>
+          You can drop me a message via <a href="https://www.linkedin.com/in/veeshort/" target="_blank">LinkedIn</a> too
         </p>
 
       </div>
