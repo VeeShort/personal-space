@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./css/nav-sidebar.css">
   <link rel="stylesheet" href="./css/sidepane.css">
   <link rel="stylesheet" href="./css/stats.css">
+  <link rel="stylesheet" href="./css/floppy.css">
   <link rel="shortcut icon" href="./assets/img/favicon.png" type="image/png">
   <script defer src="./js/audio.js"></script>
   <style>
@@ -87,6 +88,11 @@
       margin-top: calc(35px * 4);
     }
 
+    #floppy {
+      position: absolute;
+      top: -60px;
+    }
+
     #keyboard-btn {
       z-index: 0;
       position: absolute;
@@ -144,6 +150,16 @@
     </div> -->
 
     <div id="sidepane">
+      <div id="floppy">
+        <div id="floppy-score" class="hidden"></div>
+        <div id="floppy-onomatopoeia"></div>
+        <div id="floppy-notch"></div>
+        <div id="floppy-body"></div>
+        <div id="floppy-cooldown" class="hidden"></div>
+        <div id="floppy-hiscore" class="hidden">HiScore: 125</div>
+        <img src="./assets/img/lsd.gif" alt="LSD">
+      </div>
+
       <img id="skytown-gif" src="./assets/img/skytown-animation.gif" alt="SkyTown gif">
 
       <div class="stats-container">
@@ -180,6 +196,7 @@
     isMenuBlocked: true
   };
 </script>
+<script src="./js/floppy.js"></script>
 <script src="./js/iframe.js"></script>
 <!-- <script src="./js/controls.js"></script> -->
 <script src="./js/http-client.js"></script>

@@ -6,6 +6,19 @@
   <link rel="stylesheet" href="../css/theme-ui.css">
   <link rel="stylesheet" href="../css/nav-sidebar.css">
   <link rel="stylesheet" href="../css/sidepane.css">
+  <style>
+    .follow-container {
+      gap: 30px;
+
+      & > * {
+        text-align: center;
+        width: 100%;
+      }
+    }
+    .follow-container__separator {
+      width: 20px;
+    }
+  </style>
 </head>
 <body>
   <div class="nav-container">
@@ -48,20 +61,33 @@
           <b>Photo Gallery</b> and <b>More</b> are in the works. Stay tuned.
         </p>
 
-        <center>
-          <img src="../assets/img/smiley_face_subtle.gif" alt="smiley face">
-        </center>
-
         <br>
         <br>
 
-        <center>
-          <a href="https://skytown.neocities.org/" target="_blank">
-            <img src="../assets/buttons/my_button.png" alt="SkyTown button">
-          </a>
-          <br>
-          <p>Feel free to <a onclick="navigate('buttons')">add my button</a> to your website!</p>
-        </center>
+        <div class="flex-row follow-container">
+          <div>
+            <h3>
+              <a href="https://neocities.org/site/skytown" target="_blank">
+                Follow me on Neocities
+              </a>
+            </h3>
+            <a href="https://neocities.org/site/skytown" target="_blank">
+              <img src="../assets/img/cat.gif" alt="cat face">
+            </a>
+          </div>
+
+          <h2 class="follow-container__separator">&</h2>
+
+          <div>
+            <h3>
+              <a onclick="navigate('buttons')">Add my button</a> to your page
+            </h3>
+            <a href="https://skytown.neocities.org/" target="_blank">
+              <img src="../assets/buttons/my_button.png" alt="SkyTown button">
+            </a>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
