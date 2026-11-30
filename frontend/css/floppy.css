@@ -104,6 +104,8 @@
     right: -62px;
     transition: 0.1s;
     scale: 0.3;
+    user-select: none;
+    pointer-events: none;
 
     &.show {
       opacity: 1;
