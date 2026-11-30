@@ -47,5 +47,6 @@ app.MapGuestbookEndpoints();
 app.MapMovieEndpoints();
 app.MapVisitEndpoints();
 app.MapHitEndpoints();
+app.MapPiEndpoints();
 
 app.Run();

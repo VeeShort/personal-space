@@ -104,6 +104,64 @@
         transform: scale(1.1);
       }
     }
+
+    #pi-container {
+      position: absolute;
+      top: 280px;
+
+      .status-text {
+        position: absolute;
+        text-transform: uppercase;
+        font-size: 10px;
+        min-width: 140px;
+
+        div {
+          background-color: #ccc;
+          padding: 2px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          border: 2px outset #ccc;
+        }
+
+        img {
+          height: 12px;
+        }
+
+        .pi-row {
+          cursor: pointer;
+        }
+      }
+
+      #pi-board {
+        width: 256px;
+        position: absolute;
+        top: 30px;
+        pointer-events: none;
+      }
+
+      #pi-cpu {
+        transform: scale(2);
+        position: absolute;
+        top: 120px;
+        left: 80px;
+
+        &.active, &:hover {
+          animation: 0.3s infinite pulse ease-out;
+        }
+      }
+    }
+    @keyframes pulse {
+      0% {
+        filter: brightness(1);
+      }
+      50% {
+        filter: brightness(2);
+      }
+      100% {
+        filter: brightness(1);
+      }
+    }
   </style>
 </head>
 <body>
@@ -162,6 +220,26 @@
 
       <img id="skytown-gif" src="./assets/img/skytown-animation.gif" alt="SkyTown gif">
 
+      <div id="pi-container">
+        <div class="status-text">
+          <!-- Health -->
+          <div id="pi-ok" class="hidden">
+            <img src="./assets/img/green-light.gif" alt="Green light"> Operational
+          </div>
+          <div id="pi-nok" class="hidden">
+            <img src="./assets/img/red-light.gif" alt="Red light"> Not operational
+          </div>
+
+          <!-- Metrics -->
+          <div class="pi-row" id="pi-row-cpu">
+            <img src="./assets/img/cpu.gif" alt="cpu gif">
+            CPU temp. <b><span id="pi-metrics-cputemp">N/A</span></b>
+          </div>
+        </div>
+        <img id="pi-board" src="./assets/img/pi-board.png" alt="Pi board">
+        <img id="pi-cpu" src="./assets/img/pi-cpu.png" alt="Pi CPU">
+      </div>
+
       <div class="stats-container">
         <div id="stats">
           <div id="video-container">
@@ -203,4 +281,5 @@
 <script src="./js/stats.js"></script>
 <script src="./js/yt-controls.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
+<script src="./js/pi.js"></script>
 </html>

@@ -53,7 +53,11 @@ class HttpClient {
 
       return await response.json();
     } catch (err) {
-      return this.handleError(err);
+      this.handleError(err);
+
+      return {
+        ok: false
+      };
     }
   }
 
