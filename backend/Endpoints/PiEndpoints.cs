@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace PersonalSpace.Api.Endpoints;
 
 public static class PiEndpoints
@@ -14,7 +16,16 @@ public static class PiEndpoints
     group.MapGet("/metrics", async (CancellationToken ct) =>
     {
       var cpuTempPath = "/sys/class/thermal/thermal_zone0/temp";
+      var uptimePath = "/proc/uptime";
+
       var rawCpuTemp = await File.ReadAllTextAsync(cpuTempPath, ct);
+      var rawUptime = await File.ReadAllTextAsync(uptimePath, ct);
+
+      var uptimeSec = double.Parse(
+        rawUptime.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0],
+        CultureInfo.InvariantCulture
+      );
+      var uptime = TimeSpan.FromSeconds(uptimeSec);
 
       if (!int.TryParse(rawCpuTemp.Trim(), out var millidegrees))
       {
@@ -23,9 +34,15 @@ public static class PiEndpoints
 
       return Results.Ok(new
       {
-        temp = new {
-          cpu = millidegrees
-        }
+        Temp = new {
+          Cpu = millidegrees
+        },
+        Uptime = new
+        {
+          uptime.Days,
+          uptime.Hours,
+          uptime.Minutes
+        },
       });
     });
   }

@@ -1,0 +1,5 @@
+### Health
+GET http://localhost:5101/pi/health
+
+### Metrics
+GET http://localhost:5101/pi/metrics
