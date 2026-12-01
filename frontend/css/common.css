@@ -13,6 +13,9 @@ h1 {
 
 * {
   box-sizing: border-box;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: auto;
+  font-smooth: never;
 }
 
 @font-face {
@@ -20,16 +23,21 @@ h1 {
   src: url('../fonts/LeagueMono-VF.woff2');
 }
 
+@font-face {
+  font-family: 'Rajdhani';
+  src: url('../fonts/Rajdhani-Regular.ttf');
+}
+
 body {
-  font-family: 'LeagueMono', 'Times New Roman', Times, sans-serif;
+  font-family: 'Rajdhani', 'Times New Roman', Times, sans-serif;
   background-color: black;
   image-rendering: pixelated;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 button {
-  font-family: 'LeagueMono', 'Times New Roman', Times, sans-serif;
-  font-size: 14px;
+  font-family: 'Rajdhani', 'Times New Roman', Times, sans-serif;
+  font-size: 16px;
 }
 
 a {

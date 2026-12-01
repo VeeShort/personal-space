@@ -3,6 +3,8 @@
   const statusOkEl = document.getElementById('pi-ok');
   const statusNokEl = document.getElementById('pi-nok');
   const metricsCpuTempEl = document.getElementById('pi-metrics-cputemp');
+  const metricsUptimeEl = document.getElementById('pi-metrics-uptime');
+
   const cpuRowEl = document.getElementById('pi-row-cpu');
 
   const health = await HttpClient.get({ url: '/pi/health' });
@@ -10,6 +12,7 @@
 
   showHealthStatus(!!health?.status);
   showCpuTemp(metrics?.temp?.cpu);
+  showUptime(metrics?.uptime);
 
   function showHealthStatus(isLive) {
     isLive
@@ -24,7 +27,30 @@
 
     const formatted = (temperature / 1000).toFixed();
 
-    metricsCpuTempEl.textContent = `${formatted} °C`;
+    metricsCpuTempEl.textContent = `${formatted}°C`;
+  }
+
+  function showUptime(time) {
+    if (!time) {
+      return;
+    }
+
+    const { days, hours, minutes } = time;
+    const labelArr = [];
+
+    if (days > 0) {
+      labelArr.push(`${days} d`);
+    }
+
+    if (hours > 0) {
+      labelArr.push(`${hours} h`);
+    }
+
+    if (minutes > 0) {
+      labelArr.push(`${minutes} min`);
+    }
+
+    metricsUptimeEl.textContent = labelArr.join(', ');
   }
 
   cpuRowEl.addEventListener('mouseenter', () => {

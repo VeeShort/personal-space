@@ -36,12 +36,6 @@
   image-rendering: auto;
 }
 
-.blog-container {
-  p {
-    font-size: 14px;
-  }
-}
-
 .scrollbar-content {
   width: 100%;
   position: relative;
