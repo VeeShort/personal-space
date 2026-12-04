@@ -3,6 +3,8 @@
   await sendHit();
 
   const statsContainer = document.getElementById('stats');
+  const graphContainer = document.getElementById('stats-graph');
+  const graphLabel = document.getElementById('stats-graph-label');
 
   if (!statsContainer) {
     console.warn('[stats] No #stats in the DOM');
@@ -11,10 +13,15 @@
 
   try {
     const { count, lastWeek } = await HttpClient.get({ url: '/hit' });
+
+    if (count === undefined) {
+      throw Error('Stats: Data unavailable');
+    }
+
     const stats = getStats(count);
 
     stats.reverse().forEach(stat => {
-     generateStatsRow(stat);
+      generateStatsRow(stat);
     });
 
     generateGraph(lastWeek);
@@ -22,10 +29,12 @@
   } catch(err) {
     console.error(err);
 
+    graphContainer.classList.add('hidden');
+    graphLabel.classList.add('hidden');
+
     generateStatsRow({
-      label: 'Server not responding',
-      value: 'X_X',
-      center: true,
+      label: 'Something went wrong:',
+      value: err.message,
     });
   }
 
@@ -54,7 +63,6 @@
   }
 
   function generateGraph(weekStats) {
-    const graphContainer = document.getElementById('stats-graph');
     const graphArr = new Array(7).fill(0);
     const today = (new Date).setHours(0, 0, 0, 0);
 

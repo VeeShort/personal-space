@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./css/sidepane.css">
   <link rel="stylesheet" href="./css/stats.css">
   <link rel="stylesheet" href="./css/floppy.css">
+  <link rel="stylesheet" href="./css/pi.css">
   <link rel="shortcut icon" href="./assets/img/favicon.png" type="image/png">
   <style>
     body {
@@ -103,64 +104,6 @@
         transform: scale(1.1);
       }
     }
-
-    #pi-container {
-      position: absolute;
-      top: 280px;
-
-      .status-text {
-        position: absolute;
-        text-transform: uppercase;
-        font-size: 10px;
-        min-width: 140px;
-
-        div {
-          background-color: #ccc;
-          padding: 2px;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          border: 2px outset #ccc;
-        }
-
-        img {
-          height: 12px;
-        }
-
-        .pi-row {
-          cursor: pointer;
-        }
-      }
-
-      #pi-board {
-        width: 256px;
-        position: absolute;
-        top: 30px;
-        pointer-events: none;
-      }
-
-      #pi-cpu {
-        transform: scale(2);
-        position: absolute;
-        top: 120px;
-        left: 80px;
-
-        &.active, &:hover {
-          animation: 0.3s infinite pulse ease-out;
-        }
-      }
-    }
-    @keyframes pulse {
-      0% {
-        filter: brightness(1);
-      }
-      50% {
-        filter: brightness(2);
-      }
-      100% {
-        filter: brightness(1);
-      }
-    }
   </style>
 </head>
 <body>
@@ -223,20 +166,26 @@
         <div class="status-text">
           <!-- Health -->
           <div id="pi-ok" class="hidden">
-            <img src="./assets/img/green-light.gif" alt="Green light"> Pi is doing great
+            <img src="./assets/img/green-light.gif" alt="Green light">
+            <b>Pi is doing great</b>
           </div>
           <div id="pi-nok" class="hidden">
-            <img src="./assets/img/red-light.gif" alt="Red light"> Not operational
+            <img src="./assets/img/red-light.gif" alt="Red light">
+            <b>Not operational</b>
           </div>
 
           <!-- Metrics -->
           <div class="pi-row" id="pi-row-cpu">
-            <img src="./assets/img/cpu.gif" alt="cpu gif">
+            <img src="./assets/img/chip.png" alt="cpu">
             CPU temp. <b><span id="pi-metrics-cputemp">N/A</span></b>
           </div>
           <div class="pi-row">
-            <img src="./assets/img/clock.gif" alt="cpu gif">
+            <img src="./assets/img/hourglass.png" alt="uptime">
             Uptime <b><span id="pi-metrics-uptime">N/A</span></b>
+          </div>
+          <div class="pi-row">
+            <img src="./assets/img/clock-static.png" alt="time">
+            Pi time <b><span id="pi-metrics-time">N/A</span></b>
           </div>
         </div>
         <img id="pi-board" src="./assets/img/pi-board.png" alt="Pi board">
@@ -260,7 +209,11 @@
           </div>
           <div id="stats-graph">
           </div>
-          <center style="font-size: 12px; margin-top: 4px;">LAST WEEK</center>
+          <center
+            id="stats-graph-label"
+            style="font-size: 12px;
+            margin-top: 4px;"
+          >LAST WEEK</center>
         </div>
         <img src="./assets/img/ui/monitor.png" alt="Stats Monitor">
       </div>
@@ -284,5 +237,6 @@
 <script src="./js/stats.js"></script>
 <script src="./js/yt-controls.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
+<script src="./js/clock.js"></script>
 <script src="./js/pi.js"></script>
 </html>

@@ -13,6 +13,7 @@
   showHealthStatus(!!health?.status);
   showCpuTemp(metrics?.temp?.cpu);
   showUptime(metrics?.uptime);
+  showLocalTime(metrics?.localTime?.timestamp);
 
   function showHealthStatus(isLive) {
     isLive
@@ -51,6 +52,17 @@
     }
 
     metricsUptimeEl.textContent = labelArr.join(', ');
+  }
+
+  function showLocalTime(timestamp) {
+    if (!Clock || !timestamp) {
+      return;
+    }
+
+    Clock.start({
+      timestamp,
+      outputElSelector: '#pi-metrics-time'
+    });
   }
 
   cpuRowEl.addEventListener('mouseenter', () => {

@@ -17,6 +17,7 @@ public static class PiEndpoints
     {
       var cpuTempPath = "/sys/class/thermal/thermal_zone0/temp";
       var uptimePath = "/proc/uptime";
+      var now = DateTimeOffset.Now;
 
       var rawCpuTemp = await File.ReadAllTextAsync(cpuTempPath, ct);
       var rawUptime = await File.ReadAllTextAsync(uptimePath, ct);
@@ -43,6 +44,11 @@ public static class PiEndpoints
           uptime.Hours,
           uptime.Minutes
         },
+        LocalTime = new
+        {
+          Timestamp = now.ToUnixTimeMilliseconds(),
+          LocalTime = now
+        }
       });
     });
   }
