@@ -17,6 +17,7 @@ class YtController {
     'PlQPByKhhrg',
     'JpprlLkFycI',
     'cvvd-9azD1M',
+    'yL-4oSQwzJI',
   ];
   static lastIdPlayed;
 
