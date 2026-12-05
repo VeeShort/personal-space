@@ -9,17 +9,16 @@ class YtController {
   static unMuteDelay = 5000;
 
   static videoIds = [
-    'uRGljemfwUE',
-    'DVprerMi5Dg',
-    '1yMozrDEqbg',
-    'eyd51lvu3xw',
-    'zW3j-VBEVT8',
-    'PlQPByKhhrg',
-    'JpprlLkFycI',
-    'cvvd-9azD1M',
-    'yL-4oSQwzJI',
+    'uRGljemfwUE', // the website is down
+    'DVprerMi5Dg', // leave cyber stress behind
+    '1yMozrDEqbg', // pickled pepsi
+    'eyd51lvu3xw', // liquid slam
+    'zW3j-VBEVT8', // berndsen
+    'PlQPByKhhrg', // the chaos egine
+    'cvvd-9azD1M', // green music video
   ];
-  static lastIdPlayed;
+  static videosShuffled = this.shuffle(this.videoIds);
+  static lastPlayedIdx = 0;
 
   static init() {
     this.tvStaticEl = document.getElementById('tv-static');
@@ -77,7 +76,7 @@ class YtController {
       this.player.stopVideo();
       this.player.mute();
     } else {
-      this.player.loadVideoById(this.getRandomVideoId());
+      this.player.loadVideoById(this.getVideoId());
     }
 
     if (this.unMuteTimeout) {
@@ -93,16 +92,24 @@ class YtController {
     }, isPlayerShown ? this.unMuteDelay : 500);
   }
 
-  static getRandomVideoId() {
-    const id = this.videoIds[Math.floor(Math.random() * this.videoIds.length)];
+  static getVideoId() {
+    const id = this.videosShuffled[this.lastPlayedIdx];
 
-    if (id === this.lastIdPlayed) {
-      return this.getRandomVideoId();
+    this.lastPlayedIdx >= this.videosShuffled.length - 1
+      ? this.lastPlayedIdx = 0
+      : this.lastPlayedIdx++;
+
+    return id;
+  }
+
+  static shuffle(array = []) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [array[i], array[j]] = [array[j], array[i]];
     }
 
-    this.lastIdPlayed = id;
-
-    return this.lastIdPlayed;
+    return array;
   }
 }
 

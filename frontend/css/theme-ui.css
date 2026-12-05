@@ -88,3 +88,42 @@
   color: #eee;
   font-size: 24px;
 }
+
+body.dark {
+  color: #fff;
+
+  .star {
+    background-image: url('../assets/img/moon.png');
+  }
+
+  #pi-container .status-text div {
+    background-color: darkslategray;
+    border-color: darkolivegreen;
+  }
+
+  a:not(:has(*)):not(:empty) {
+    background-color: #000;
+    color: darkcyan;
+  }
+
+  .main {
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .frame-border-image {
+    border-image-source: url('../assets/img/ui/frame-border-slice-checkers-dark.png');
+  }
+
+  .custom-scrollbar-track {
+    filter: brightness(0.5);
+  }
+  .custom-scrollbar-thumb {
+    background-color: darkslategray;
+  }
+
+  .panel-content {
+    background-image: none;
+    background-color: #000;
+  }
+}

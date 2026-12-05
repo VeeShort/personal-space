@@ -30,7 +30,17 @@
         z-index: -1;
         pointer-events: none;
       }
+
+      &.dark {
+        background-image: url('./assets/img/bg-blue-sky-dark.png');
+        background-position: top;
+
+        &::before {
+          display: none;
+        }
+      }
     }
+
     iframe[name="content"] {
       display: block;
       width: 100%;
@@ -171,7 +181,7 @@
         src="./assets/img/keyboard.png"
         alt="Keyboard"
       >
-      <div class="star"></div>
+      <div class="star" onclick="toggleTheme()"></div>
     </div>
 
 
@@ -298,4 +308,5 @@
 <script src="https://www.youtube.com/iframe_api"></script>
 <script src="./js/clock.js"></script>
 <script src="./js/pi.js"></script>
+<script src="./js/theme.js"></script>
 </html>

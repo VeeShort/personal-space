@@ -120,6 +120,7 @@
 }
 
 .star {
+  cursor: pointer;
   content: '';
   position: absolute;
   bottom: 0px;
