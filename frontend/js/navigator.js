@@ -18,6 +18,10 @@ const navItems = [
   {
     label: 'Devlog',
     page: 'devlog'
+  },
+  {
+    label: 'Credits',
+    page: 'credits'
   }
 ];
 

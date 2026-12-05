@@ -45,6 +45,11 @@ a {
   text-decoration: underline;
   cursor: pointer;
 
+  /* text only */
+  &:not(:has(*)):not(:empty) {
+    background-color: #ccc;
+  }
+
   &[target="_blank"]:not(:has(*))::after {
     content: '\2197';
   }

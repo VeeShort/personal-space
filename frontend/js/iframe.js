@@ -7,19 +7,20 @@ const pages = {
   // movies: 'movies.html',
   devlog: 'devlog.html',
   // gallery: 'gallery.html'
+  credits: 'credits.html',
 };
 
 window.addEventListener('message', (e) => {
   switch (e.data.type) {
     case 'iframe-navigation':
-      navigate(e.data.page);
+      loadPage(e.data.page);
       break;
     default:
       return;
   }
 });
 
-function navigate(page) {
+function loadPage(page) {
   if (!pages[page]) {
     return;
   }
@@ -41,6 +42,18 @@ function loadPageFromUrl() {
 
 function setIframePageUrl(page) {
   iframe.src = './pages/' + (pages[page] || pages.home);
+  setNavButtonStyles(page);
+}
+
+function setNavButtonStyles(page) {
+  const navButtons = document.querySelectorAll('#nav-menu .nav-button');
+  const pressedButton = document.querySelector(`.nav-button[data-target="${page}"]`);
+
+  navButtons.forEach(button => {
+    button.classList.remove('active');
+  });
+
+  pressedButton.classList.add('active');
 }
 
 window.addEventListener('popstate', loadPageFromUrl);

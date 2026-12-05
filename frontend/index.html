@@ -81,6 +81,8 @@
       height: 100%;
       width: 100%;
       padding: 60px 30px;
+      border-top: 4px solid pink;
+      border-bottom: 4px solid lightseagreen;
     }
 
     #skytown-gif {
@@ -116,7 +118,9 @@
     .blinkies {
       position: absolute;
       bottom: 180px;
-      right: 4px;
+      right: 0;
+      left: 0;
+      margin: auto;
       width: 150px;
       display: flex;
       flex-direction: column;
@@ -128,11 +132,30 @@
   <div class="main">
     <div id="nav-menu">
       <div class="nav-buttons-container">
-        <div class="nav-button" onclick="navigate('home')">Home</div>
-        <div class="nav-button" onclick="navigate('about')">About</div>
-        <div class="nav-button" onclick="navigate('guestbook')">Guestbook</div>
-        <div class="nav-button" onclick="navigate('buttons')">Buttons</div>
-        <div class="nav-button" onclick="navigate('devlog')">Devlog</div>
+        <div class="nav-button" data-target="home" onclick="navigate('home')">
+          <img src="./assets/img/ui/icon-computer.png" alt="">
+          <span>Home</span>
+        </div>
+        <div class="nav-button" data-target="about" onclick="navigate('about')">
+          <img src="./assets/img/ui/icon-about.png" alt="">
+          <span>About</span>
+        </div>
+        <div class="nav-button" data-target="guestbook" onclick="navigate('guestbook')">
+          <img src="./assets/img/ui/icon-book.png" alt="">
+          <span>Guestbook</span>
+        </div>
+        <div class="nav-button" data-target="buttons" onclick="navigate('buttons')">
+          <img src="./assets/img/ui/icon-button.png" alt="">
+          <span>Buttons</span>
+        </div>
+        <div class="nav-button" data-target="devlog" onclick="navigate('devlog')">
+          <img src="./assets/img/ui/icon-log.png" alt="">
+          <span>Devlog</span>
+        </div>
+        <div class="nav-button" data-target="credits" onclick="navigate('credits')">
+          <img src="./assets/img/ui/icon-credits.png" alt="">
+          <span>Credits</span>
+        </div>
       </div>
       <div class="blinkies">
         <img src="./assets/blinkies/cat_eyes.gif">
@@ -148,7 +171,9 @@
         src="./assets/img/keyboard.png"
         alt="Keyboard"
       >
+      <div class="star"></div>
     </div>
+
 
     <iframe
       name="content"

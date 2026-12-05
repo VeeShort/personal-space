@@ -1,33 +1,80 @@
 #nav-menu {
-  width: 200px;
   position: relative;
-  background-image: url('../assets/img/ui/nav-sidebar.png');
+  background-image: url('../assets/img/bg-pcb-inverted.png');
+  background-size: 128px;
   height: 100%;
 
   .nav-buttons-container {
-    padding: 16px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    padding: 25px 30px;
     box-sizing: border-box;
-    position: absolute;
-    left: -40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background-image:
+      url('../assets/img/ui/nav-container-top.png'),
+      url('../assets/img/ui/nav-container-middle.png');
+    background-position:
+      top,
+      center;
+    background-repeat:
+      no-repeat,
+      repeat-y;
+    background-size: 100%;
+    position: relative;
 
     &:after {
       content: '';
+      width: 100%;
+      height: 25px;
       position: absolute;
-      bottom: 0px;
-      left: 70px;
-      width: 64px;
-      height: 64px;
-      background-image: url('../assets/img/star.png');
-      background-size: contain;
-      transform: rotate(-15deg);
-      animation: float 4s steps(12) infinite;
+      bottom: 0;
+      background-image: url('../assets/img/ui/nav-container-bottom.png');
+      background-size: 100%;
     }
 
     .nav-button {
+      width: 64px;
+      height: 64px;
+      cursor: pointer;
+      padding: 0px 8px 10px 8px;
+      font-size: 11px;
+      margin-bottom: -5px;
+      text-align: center;
+      font-weight: 600;
+      color: #000;
+      text-shadow: -1px -1px #fff;
+      background-image: url('../assets/img/ui/nav-button.png');
+      background-size: 64px;
+      image-rendering: pixelated;
+      transition: 0.1s linear;
+      transform: translateY(-4px);
+      will-change: transform;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      user-select: none;
+
+      img {
+        filter: drop-shadow(-1px -1px #fff) grayscale(100%);
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      &.active {
+        transition: none;
+        transform: translateY(2px);
+        opacity: 0.96;
+        animation: pulse-slight 4s infinite ease-in-out;
+        img {
+          filter: drop-shadow(-1px -1px #fff) grayscale(0%);
+        }
+      }
+    }
+
+    /* .nav-button {
       width: 200px;
       padding: 16px 0;
       text-align: center;
@@ -68,8 +115,21 @@
         transform: rotate(2deg);
         text-shadow: -14px 14px #2c2c2c1f;
       }
-    }
+    } */
   }
+}
+
+.star {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 20px;
+  width: 64px;
+  height: 64px;
+  background-image: url('../assets/img/star.png');
+  background-size: contain;
+  rotate: -15deg;
+  animation: float 4s steps(12) infinite;
 }
 
 @keyframes wiggle {
@@ -87,12 +147,23 @@
 
 @keyframes float {
   0% {
-    bottom: -20px;
+    transform: translateY(20px);
   }
   50% {
-    bottom: 0px;
+    transform: translateY(0);
   }
   100% {
-    bottom: -20px;
+    transform: translateY(20px);
+  }
+}
+@keyframes pulse-slight {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.3);
+  }
+  100% {
+    filter: brightness(1);
   }
 }
