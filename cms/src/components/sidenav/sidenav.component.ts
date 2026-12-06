@@ -42,6 +42,11 @@ export class SidenavComponent {
       path: route.Dashboard,
     },
     {
+      label: 'Photos',
+      icon: 'photo',
+      path: route.Photos,
+    },
+    {
       label: 'Guestbook',
       icon: 'book',
       path: route.Guestbook,

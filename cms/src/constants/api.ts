@@ -19,7 +19,15 @@ export class Api {
       addMessage: this.withPrefix(`${prefix}/message`),
       getAllMessages: this.withPrefix(`${prefix}/messages`),
       deleteMessage: (id: string) => this.withPrefix(`${prefix}/message/${id}`),
-    }
+    };
+  }
+
+  static get photos() {
+    const prefix = 'photos';
+
+    return {
+      all: this.withPrefix(`${prefix}`),
+    };
   }
 
   static get visit() {
@@ -27,7 +35,7 @@ export class Api {
 
     return {
       stats: this.withPrefix(`${prefix}/stats`)
-    }
+    };
   }
 
   static get hit() {
@@ -35,7 +43,7 @@ export class Api {
 
     return {
       stats: this.withPrefix(`${prefix}/`)
-    }
+    };
   }
 
   private static withPrefix(route: string): string {

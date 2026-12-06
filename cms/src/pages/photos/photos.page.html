@@ -1,0 +1,13 @@
+<h1>Photos</h1>
+<app-table
+  [dataSource]="dataSource()"
+  [columns]="columns"
+  [actions]="actions"
+></app-table>
+
+<br>
+<input
+  type="file"
+  (change)="onFileSelected($event)"
+>
+<button (click)="uploadFile()">Upload</button>
