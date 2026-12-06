@@ -1,4 +1,4 @@
-namespace PersonalSpace.Api.Models;
+namespace PersonalSpace.Api.Models.Request;
 
 public class GetGuestbookMessagesRequest
 {

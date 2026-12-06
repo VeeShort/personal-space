@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace PersonalSpace.Api.Models;
+namespace PersonalSpace.Api.Models.Request;
 
 public class CreateMovieReviewRequest
 {

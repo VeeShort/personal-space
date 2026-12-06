@@ -25,6 +25,8 @@ builder.Services.Configure<ForwardedHeadersOptions>(o =>
 
 builder.Services.AddMemoryCache();
 builder.Services.AddScoped<VisitorCounter>();
+builder.Services.AddScoped<ImageResizer>();
+builder.Services.AddScoped<FileManager>();
 
 var app = builder.Build();
 
@@ -48,5 +50,6 @@ app.MapMovieEndpoints();
 app.MapVisitEndpoints();
 app.MapHitEndpoints();
 app.MapPiEndpoints();
+app.MapPhotoEndpoints();
 
 app.Run();

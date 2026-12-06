@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PersonalSpace.Api.Data;
-using PersonalSpace.Api.Models;
+using PersonalSpace.Api.Models.Request;
 
 namespace PersonalSpace.Api.Endpoints;
 

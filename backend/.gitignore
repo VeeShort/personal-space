@@ -7,3 +7,4 @@ publish-pi.sh
 migrations-pi.sh
 efbundle.sh
 **/artifacts/
+**/photos/
