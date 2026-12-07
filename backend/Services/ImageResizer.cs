@@ -18,8 +18,6 @@ public class ImageResizer
     var filename = $"{id}-{maxSide}.jpg";
     var path = Path.Combine(directory, filename);
 
-    Directory.CreateDirectory(directory);
-
     using var image = Image.Thumbnail(sourcePath, maxSide, height: maxSide, size: Enums.Size.Down);
 
     image.Jpegsave(path, q: 80, keep: Enums.ForeignKeep.None);

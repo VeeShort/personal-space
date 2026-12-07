@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using NetVips;
 using PersonalSpace.Api.Data;
+using PersonalSpace.Api.Dtos;
 using PersonalSpace.Api.Models;
 using PersonalSpace.Api.Services;
 
@@ -11,6 +12,8 @@ public static class PhotoEndpoints
   public static void MapPhotoEndpoints(this WebApplication app)
   {
     var group = app.MapGroup("/photos").WithTags("Photos");
+
+    var baseUrl = (app.Configuration["BaseUrl"] ?? "").TrimEnd('/');
     int[] imgSizes = [256, 1024];
     string[] allowedFormats = ["jpeg", "png", "webp"];
 
@@ -21,10 +24,10 @@ public static class PhotoEndpoints
     {
       var photos = await db.Photos
         .AsNoTracking()
-        .OrderBy(p => p.CreatedAt)
+        .OrderByDescending(p => p.CreatedAt)
         .ToListAsync(ct);
 
-      return Results.Ok(photos);
+      return Results.Ok(photos.Select(p => p.ToDto(baseUrl)));
     });
 
     group.MapPost("/", async (
@@ -42,9 +45,7 @@ public static class PhotoEndpoints
 
       var tempPath = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.upload");
       var photo = new Photo();
-      var photosDir = app.Configuration["Photos:Dir"] ?? "/var/photos";
-
-      Directory.CreateDirectory(photosDir);
+      var photosDir = app.Configuration["Photos:Dir"] ?? "/photos";
 
       try
       {
@@ -74,14 +75,7 @@ public static class PhotoEndpoints
         db.Photos.Add(photo);
         await db.SaveChangesAsync(ct);
 
-        return Results.Ok(new
-        {
-          photo.Id,
-          FileName = photo.Full.Filename,
-          width = photo.Full.Width,
-          height = photo.Full.Height,
-          bytes = photo.Full.Bytes
-        });
+        return Results.Ok(photo.ToDto(baseUrl));
       }
       catch (VipsException)
       {
@@ -99,7 +93,6 @@ public static class PhotoEndpoints
         File.Delete(tempPath);
       }
     })
-    .DisableAntiforgery() // TODO: don't forget about this
     .RequireAuthorization();
 
     group.MapDelete("/{id:guid}", async (
@@ -116,7 +109,7 @@ public static class PhotoEndpoints
         return Results.NotFound("No photo found");
       }
 
-      var dir = app.Configuration["Photos:Dir"] ?? "/var/photos";
+      var dir = app.Configuration["Photos:Dir"] ?? "/photos";
 
       fileManager.DeleteFiles(dir, $"{id}-*.jpg");
 

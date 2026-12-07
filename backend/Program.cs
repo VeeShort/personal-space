@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.FileProviders;
 using PersonalSpace.Api.Endpoints;
 using PersonalSpace.Api.Extensions;
 using PersonalSpace.Api.Services;
@@ -35,6 +36,19 @@ using (var scope = app.Services.CreateScope())
 {
   AdminSeeder.MakeDefault(scope, app);
 }
+
+var photosDir = app.Configuration["Photos:Dir"] ?? "/photos";
+
+Directory.CreateDirectory(photosDir);
+
+// make photosDir public via "/img" endpoint
+app.UseStaticFiles(new StaticFileOptions
+{
+  FileProvider = new PhysicalFileProvider(photosDir),
+  RequestPath = "/img",
+  OnPrepareResponse = ctx =>
+    ctx.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable"
+});
 
 app.UseForwardedHeaders();
 app.UseAuthentication();
