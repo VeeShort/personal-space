@@ -77,11 +77,12 @@ public static class PhotoEndpoints
 
         return Results.Ok(photo.ToDto(baseUrl));
       }
-      catch (VipsException)
+      catch (VipsException ex)
       {
+        Console.WriteLine(ex);
         // in case when libvips couldn't read file for some reason
         fileManager.DeleteFiles(photosDir, $"{photo.Id}-*.jpg");
-        return Results.BadRequest();
+        return Results.InternalServerError($"Error saving a file(s) in {photosDir}/. Search pattern: {photo.Id}-*.jpg");
       }
       catch
       {
@@ -93,7 +94,18 @@ public static class PhotoEndpoints
         File.Delete(tempPath);
       }
     })
-    .RequireAuthorization();
+    .RequireAuthorization()
+    .DisableAntiforgery()
+    .AddEndpointFilter(async (ctx, next) =>
+    {
+      // allow requests only with a specific header
+      if (!ctx.HttpContext.Request.Headers.ContainsKey("X-Requested-With"))
+      {
+        return Results.BadRequest("Missing X-Requested-With header");
+      }
+
+      return await next(ctx);
+    });
 
     group.MapDelete("/{id:guid}", async (
       Guid id,

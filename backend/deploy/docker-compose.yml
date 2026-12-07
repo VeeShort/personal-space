@@ -20,3 +20,4 @@ services:
     pids_limit: 200
     volumes:
       - ./data:/app/data
+      - ./photos:/app/photos

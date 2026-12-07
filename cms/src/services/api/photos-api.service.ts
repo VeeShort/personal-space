@@ -30,6 +30,9 @@ export class PhotosApiService {
       formData,
       {
         withCredentials: true,
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest'
+        }
       }
     );
   }
