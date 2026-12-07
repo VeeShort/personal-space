@@ -6,9 +6,9 @@
 
   .nav-buttons-container {
     padding: 25px 30px;
-    box-sizing: border-box;
+    box-sizing: content-box;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     background-image:
       url('../assets/img/ui/nav-container-top.png'),
       url('../assets/img/ui/nav-container-middle.png');
@@ -20,6 +20,7 @@
       repeat-y;
     background-size: 100%;
     position: relative;
+    min-width: 128px;
 
     &:after {
       content: '';
@@ -54,6 +55,13 @@
       justify-content: center;
       gap: 4px;
       user-select: none;
+
+      &.double {
+        grid-column: 1 / -1;
+        width: 128px;
+        background-image: url('../assets/img/ui/nav-button-double.png');
+        background-size: 128px;
+      }
 
       img {
         filter: drop-shadow(-1px -1px #fff) grayscale(100%);

@@ -6,7 +6,7 @@ const pages = {
   buttons: 'buttons.html',
   // movies: 'movies.html',
   devlog: 'devlog.html',
-  // gallery: 'gallery.html'
+  gallery: 'gallery.html',
   credits: 'credits.html',
 };
 

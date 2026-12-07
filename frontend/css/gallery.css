@@ -1,0 +1,10 @@
+#photos {
+  display: flex;
+  flex-wrap: wrap;
+
+  img {
+    width: 33.3%;
+    min-width: 128px;
+    object-fit: contain;
+  }
+}

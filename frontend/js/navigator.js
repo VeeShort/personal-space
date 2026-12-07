@@ -22,6 +22,10 @@ const navItems = [
   {
     label: 'Credits',
     page: 'credits'
+  },
+  {
+    label: 'Gallery',
+    page: 'gallery'
   }
 ];
 

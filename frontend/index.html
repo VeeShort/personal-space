@@ -166,6 +166,10 @@
           <img src="./assets/img/ui/icon-credits.png" alt="">
           <span>Credits</span>
         </div>
+        <div class="nav-button double" data-target="gallery" onclick="navigate('gallery')">
+          <img src="./assets/img/ui/icon-gallery.png" alt="">
+          <span>Gallery</span>
+        </div>
       </div>
       <div class="blinkies">
         <img src="./assets/blinkies/cat_eyes.gif">
@@ -191,26 +195,6 @@
       frameborder="0"
     ></iframe>
 
-    <!-- <div class="controls">
-      <button
-        id="controls-mute-toggle"
-        class="on"
-        onclick="toggleAudioMute()"
-        title="Toggle audio on/off"
-      >
-        <img
-          data-target-state="on"
-          src="./assets/img/controls/loudspeaker_rays_1.png"
-          alt="toggle audio"
-        >
-        <img
-          data-target-state="off"
-          src="./assets/img/controls/loudspeaker_muted_1.png"
-          alt="toggle audio"
-        >
-      </button>
-    </div> -->
-
     <div id="sidepane">
       <div id="floppy">
         <div id="floppy-score" class="hidden"></div>
@@ -218,7 +202,7 @@
         <div id="floppy-notch"></div>
         <div id="floppy-body"></div>
         <div id="floppy-cooldown" class="hidden"></div>
-        <div id="floppy-hiscore" class="hidden">HiScore: 125</div>
+        <div id="floppy-hiscore" class="hidden">HiScore: ---</div>
         <img src="./assets/img/lsd.gif" alt="LSD">
       </div>
 
@@ -289,9 +273,6 @@
     <img src="./assets/blank_buttons/imagination_button.gif">
   </div>
 
-  <!-- <a href="https://www.linkedin.com/in/veeshort/" target="_blank" title="My LinkedIn page">
-    <img id="rotating-pc" src="./assets/img/computer_rotate.gif" alt="rotating computer pic">
-  </a> -->
   <script src="./js/navigator.js"></script>
 </body>
 <script>
@@ -301,7 +282,6 @@
 </script>
 <script src="./js/floppy.js"></script>
 <script src="./js/iframe.js"></script>
-<!-- <script src="./js/controls.js"></script> -->
 <script src="./js/http-client.js"></script>
 <script src="./js/stats.js"></script>
 <script src="./js/yt-controls.js"></script>

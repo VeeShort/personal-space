@@ -28,16 +28,28 @@
   <div class="nav-container">
     <div class="frame-border-image block-centered scrollbar-content">
       <div class="blog-container scrollbar-viewport">
-        <!-- <div class="header-twisted">
-          Devlog *beep-boop*
-        </div>
-
-        <p>History of website udpates can be found here</p>
-        <br> -->
-
         <ul class="list">
           <li>
-            <div>[5 Dec, 2026] <img src="../assets/img/new.gif"></div>
+            <div>[7 Dec, 2026] <img src="../assets/img/new.gif"></div>
+            - Finally, basic gallery is DONE. It was a long month of productive procrastination and research.
+            First I thought to host NextCloud app on the Pi, but now I understand that it is 100% overkill.
+            <br>
+            Main struggle was to figure out the best way to implement the API and how to handle all the images.
+            <br>
+            After research was finished API implementation went smoothly.
+            <br>
+            Gallery API currently has "upload", "retrieve" and "delete" endpoints. Nothing fancy.
+            <br>
+            On upload the image is copied as a temporary file from which two separate images are created, one smaller for the thumbnail and one bigger for the preview.
+            Then their basic data like id, width, height, upload date and filename is being stored in the database.
+            Also there is an "/img" public endpoint from where the images can be accessed without any restrictions.
+            <br>
+            So yeah, it was interesting, challenging, but enjoyable.
+            <br>
+            Next I will polish the page and add some other features. Stay tuned :)
+          </li>
+          <li>
+            <div>[5 Dec, 2026]</div>
             - Changed navigation menu so it resembles old keyboard
             <br>
             - Added <a onclick="navigate('credits')">Credits</a> page
