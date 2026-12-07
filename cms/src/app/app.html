@@ -1,1 +1,8 @@
-<app-drawer-container />
+<app-drawer-container [class.disabled]="isLoaderVisible()"/>
+
+@if (isLoaderVisible()) {
+  <mat-progress-bar
+    class="progress-bar"
+    mode="indeterminate"
+  ></mat-progress-bar>
+}

@@ -1,36 +1,20 @@
 import { Component, inject, signal } from '@angular/core';
-import { Photo, PhotosApiService } from '../../services/api/photos-api.service';
-import { TableColumn, TableComponent, TableRowAction } from '../../components/table/table.component';
-import { MatTableDataSource } from '@angular/material/table';
+import { PhotoRecord, PhotosApiService } from '../../services/api/photos-api.service';
 import { lastValueFrom } from 'rxjs';
+import { PhotoCardComponent } from './photo-card/photo-card.component';
 
 @Component({
   selector: 'app-photos-page',
   templateUrl: 'photos.page.html',
+  styleUrl: 'photos.page.scss',
   imports: [
-    TableComponent,
+    PhotoCardComponent,
   ],
 })
 export class PhotosPage {
   readonly apiService = inject(PhotosApiService);
 
-  readonly dataSource = signal(new MatTableDataSource<Photo>([]));
-  readonly columns: TableColumn<Photo>[] = [
-    {
-      header: 'id',
-      value: (item) => item.id,
-    },
-    {
-      header: 'created at',
-      value: (item) => new Date(item.createdAt).toDateString(),
-    },
-  ];
-  readonly actions: TableRowAction<Photo>[] = [
-    {
-      icon: 'delete_forever',
-      action: (item) => {}, // TBD
-    }
-  ];
+  photos = signal<PhotoRecord[]>([]);
 
   ngOnInit(): void {
     void this.getAllRecords();
@@ -40,24 +24,20 @@ export class PhotosPage {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
 
-    console.log('file', file);
-
     if (!file) {
       return;
     }
 
-    await lastValueFrom(this.apiService.upload(file));
-  }
+    const photo = await lastValueFrom(this.apiService.upload(file));
 
-  uploadFile(): void {
-    // console.log(file);
-    // return;
-    // this.apiService.upload(file);
+    this.photos.update(val => [photo, ...val]);
+
+    input.value = '';
   }
 
   private async getAllRecords(): Promise<void> {
     const photos = await lastValueFrom(this.apiService.getAll());
 
-    this.dataSource().data = photos;
+    this.photos.set(photos);
   }
 }

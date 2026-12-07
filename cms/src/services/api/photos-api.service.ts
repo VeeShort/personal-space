@@ -4,23 +4,28 @@ import { Observable } from 'rxjs';
 import { Api } from '../../constants/api';
 
 export type Photo = {
-  id: string,
-  filename: string,
+  url: string,
   width: number,
   height: number,
+};
+
+export type PhotoRecord = {
+  id: string,
   createdAt: string,
+  thumb: Photo,
+  full: Photo,
 };
 
 @Service()
 export class PhotosApiService {
   http = inject(HttpClient);
 
-  upload(file: File): Observable<string> {
+  upload(file: File): Observable<PhotoRecord> {
     const formData = new FormData();
 
     formData.append('file', file);
 
-    return this.http.post<string>(
+    return this.http.post<PhotoRecord>(
       Api.photos.all,
       formData,
       {
@@ -29,7 +34,7 @@ export class PhotosApiService {
     );
   }
 
-  getAll(): Observable<Photo[]> {
-    return this.http.get<Photo[]>(Api.photos.all);
+  getAll(): Observable<PhotoRecord[]> {
+    return this.http.get<PhotoRecord[]>(Api.photos.all);
   }
 }
