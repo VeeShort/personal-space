@@ -35,6 +35,10 @@ export class PhotosPage {
     input.value = '';
   }
 
+  onPhotoDeleted(id: string): void {
+    this.photos.update(val => val.filter(p => p.id !== id));
+  }
+
   private async getAllRecords(): Promise<void> {
     const photos = await lastValueFrom(this.apiService.getAll());
 

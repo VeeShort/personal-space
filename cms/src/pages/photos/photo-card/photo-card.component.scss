@@ -1,4 +1,27 @@
-img {
-  object-fit: cover;
-  border-radius: 4px;
+.card-container {
+  position: relative;
+
+  .controls {
+    display: flex;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &:hover {
+    .controls {
+      visibility: visible;
+    }
+  }
+
+  img {
+    object-fit: cover;
+    border-radius: 4px;
+  }
 }

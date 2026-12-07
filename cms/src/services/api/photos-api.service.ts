@@ -40,4 +40,8 @@ export class PhotosApiService {
   getAll(): Observable<PhotoRecord[]> {
     return this.http.get<PhotoRecord[]>(Api.photos.all);
   }
+
+  delete(id: string): Observable<string> {
+    return this.http.delete<string>(Api.photos.delete(id), { withCredentials: true });
+  }
 }

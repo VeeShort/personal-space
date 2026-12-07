@@ -28,6 +28,7 @@ export class Api {
 
     return {
       all: this.withPrefix(`${prefix}`),
+      delete: (id: string) => this.withPrefix(`${prefix}/${id}`),
     };
   }
 

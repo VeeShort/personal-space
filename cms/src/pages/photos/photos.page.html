@@ -2,7 +2,11 @@
 
 <div class="photos-container">
   @for (photo of photos(); track $index) {
-    <app-photo-card [src]="photo.thumb.url" [size]="152"/>
+    <app-photo-card
+      [photo]="photo"
+      [size]="152"
+      (deleted)="onPhotoDeleted($event)"
+    />
   }
 </div>
 

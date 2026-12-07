@@ -1,6 +1,19 @@
-<img
-  [src]="src()"
-  [width]="size()"
-  [height]="size()"
-  alt=""
->
+<div class="card-container">
+  <img
+    [src]="photo()?.thumb.url"
+    [width]="size()"
+    [height]="size()"
+  >
+  <div class="controls">
+    <button
+      matMiniFab
+      color="primary"
+      (click)="onDelete()"
+    >
+      <mat-icon>delete_forever</mat-icon>
+    </button>
+    <button matMiniFab color="primary">
+      <mat-icon>info</mat-icon>
+    </button>
+  </div>
+</div>
