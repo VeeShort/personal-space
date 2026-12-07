@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { AuthApiservice, LoginData } from '../../services/api/auth-api.service';
+import { AuthApiService, LoginData } from '../../services/api/auth-api.service';
 import { lastValueFrom } from 'rxjs';
 import { route } from '../../app/app.routes';
 import { Router } from '@angular/router';
@@ -23,7 +23,7 @@ import { MatInputModule } from '@angular/material/input';
   ],
 })
 export class LoginPage {
-  private readonly authApiService = inject(AuthApiservice);
+  private readonly authApiService = inject(AuthApiService);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 

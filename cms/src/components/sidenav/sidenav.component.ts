@@ -4,7 +4,7 @@ import { MatListModule } from '@angular/material/list';
 import { route } from '../../app/app.routes';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { AuthApiservice } from '../../services/api/auth-api.service';
+import { AuthApiService } from '../../services/api/auth-api.service';
 import { lastValueFrom } from 'rxjs';
 import { AuthService } from '../../services/auth.service';
 
@@ -32,7 +32,7 @@ type NavAction = {
 })
 export class SidenavComponent {
   private readonly router = inject(Router);
-  private readonly authApiService = inject(AuthApiservice);
+  private readonly authApiService = inject(AuthApiService);
   private readonly authService = inject(AuthService);
 
   readonly list: NavItem[] = [

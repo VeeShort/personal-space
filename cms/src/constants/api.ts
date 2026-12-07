@@ -9,6 +9,7 @@ export class Api {
     return {
       login: this.withPrefix(`${prefix}/login`),
       logout: this.withPrefix(`${prefix}/logout`),
+      me: this.withPrefix(`${prefix}/me`)
     };
   }
 

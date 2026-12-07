@@ -9,8 +9,12 @@ export type LoginData = {
 }
 
 @Service()
-export class AuthApiservice {
+export class AuthApiService {
   http = inject(HttpClient);
+
+  me(): Observable<Object> {
+    return this.http.get(Api.auth.me, { withCredentials: true });
+  }
 
   login(params: LoginData): Observable<Object> {
     return this.http.post(Api.auth.login, {

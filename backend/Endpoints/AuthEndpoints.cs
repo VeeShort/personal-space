@@ -55,5 +55,14 @@ public static class AuthEndpoints
 
       return Results.NoContent();
     });
+
+    group.MapGet("/me", (ClaimsPrincipal user) =>
+    {
+      return Results.Ok(new {
+        id = user.FindFirstValue(ClaimTypes.NameIdentifier),
+        username = user.Identity?.Name
+      });
+    })
+    .RequireAuthorization();
   }
 }
