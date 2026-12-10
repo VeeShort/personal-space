@@ -1,11 +1,113 @@
-#photos {
-  display: flex;
-  flex-wrap: wrap;
+#photo {
+  img {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    margin: auto;
+    max-width: 840px;
+    max-height: 550px;
+  }
+}
+
+.panel-content {
+  background-image: none;
+  background-color: #000;
+}
+
+.slide-control {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  height: 64px;
+  width: 64px;
+  background-size: 100%;
+  image-rendering: pixelated;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes poke-right {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes poke-left {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+#photo-prev-btn {
+  left: 15px;
+  background-image: url('../assets/img/ui/point-left.png');
+
+  &.poke {
+    animation: 0.1s poke-left forwards linear;
+  }
+}
+#photo-next-btn {
+  right: 15px;
+  background-image: url('../assets/img/ui/point-right.png');
+
+  &.poke {
+    animation: 0.1s poke-right forwards linear;
+  }
+}
+
+.photo-previews {
+  position: absolute;
+  top: 6px;
+  width: 100%;
 
   img {
-    width: 33.3%;
-    object-fit: contain;
-    padding: 4px;
-    border: 1px solid #333;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    opacity: 0.3;
+
+    &.active {
+      opacity: 1;
+      transform: scale(1.1);
+    }
   }
+}
+
+#photo-counter {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+
+  background-image: url('../assets/img/ui/window-ui-empty.png');
+  background-size: 100%;
+  image-rendering: pixelated;
+
+  text-align: center;
+  line-height: 76px;
+  color: #000;
+  font-size: 14px;
+  font-family: 'LeagueMono';
 }
