@@ -10,4 +10,86 @@
     bottom: 0;
     left: 60px;
   }
+
+  #skytown-gif {
+    width: 128px;
+    height: 128px;
+    display: block;
+  }
+
+  #floppy {
+    position: absolute;
+    top: -60px;
+  }
+
+  table {
+    border-spacing: 0;
+    margin-top: calc(35px * 4);
+  }
+
+  table td {
+    border: 4px ridge grey;
+  }
+
+  #pi-room-door {
+    max-width: 140px;
+    padding: 4px;
+    padding-top: 16px;
+    padding-bottom: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    background-image: url('../assets/img/brick-wall.png');
+
+    .entrance {
+      border: 1px solid #555;
+      border-bottom: none;
+      background-color: black;
+
+      &:hover {
+        img#pi-ok {
+          transform: matrix3d(
+            1, 0, 0, -0.001,
+            0, 1, 0, 0,
+            0, 0, 1, 0,
+            0, 0, 0, 1
+          );
+        }
+      }
+    }
+
+    img {
+      display: block;
+      perspective: 800px;
+
+      &#pi-ok {
+        cursor: pointer;
+        transform-origin: right center;
+        transition: 0.1s ease-in-out;
+      }
+      &#pi-nok {
+        cursor: not-allowed;
+      }
+    }
+
+    .label {
+      display: flex;
+      font-size: 12px;
+      padding: 6px;
+      background-color: whitesmoke;
+      color: black;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-top: 30px;
+      border: 1px outset grey;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+
+      img {
+        width: 16px;
+      }
+    }
+  }
 }

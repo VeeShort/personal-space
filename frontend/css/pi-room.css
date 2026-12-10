@@ -1,0 +1,189 @@
+.nav-container.standalone {
+  .panel-content {
+    background-color: transparent;
+  }
+}
+
+.room {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: url('../assets/img/pi-room.png') center / cover no-repeat;
+
+  &::before {
+    content: '';
+    position: absolute;
+    margin-top: -200px;
+    inset: 0;
+    z-index: 0;
+    background: rgba(0, 0, 0, 0.9);
+
+    mask: conic-gradient(
+      from 0deg at 50% 0%,
+      rgba(0, 0, 0, 0.9) 0deg 153deg,
+      transparent 0deg 204deg,
+      rgba(0, 0, 0, 0.9) 0deg
+    );
+  }
+}
+
+#pi-printer {
+  width: 280px;
+  height: 136px;
+  position: absolute;
+  bottom: 222px;
+  left: 356px;
+  z-index: 0;
+
+  img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .print-btn {
+    position: absolute;
+    left: 26px;
+    top: 2px;
+    border: 1px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    transform: rotate3d(-1, 1, 0.15, 30deg);
+  }
+
+  .pi-printer-reveal-container {
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    max-height: 0px;
+    position: relative;
+    width: 180px;
+    margin: 0 auto;
+    top: -62px;
+
+    --print-time: 8s;
+
+    &.active {
+      animation:
+        print var(--print-time) steps(40) forwards,
+        roll 0.4s var(--print-time) linear forwards;
+    }
+
+    .pi-printer-paper {
+      width: 100%;
+      position: relative;
+      padding: 10px 16px;
+      background-color: antiquewhite;
+      color: #000;
+      font-family: 'LeagueMono';
+      font-size: 11px;
+      text-decoration: none;
+      visibility: visible;
+      transform-origin: bottom center;
+      transform: matrix3d(
+        1,  0,       0,        0,
+        0,  0.8192,  0.5736,  -0.000956,
+        0, -0.5736,  0.8192,  -0.001365,
+        0,  0,       0,        1
+      );
+
+      --hole-radius: 3px;
+      --spacing: 12px;
+      --inset: 6px;
+
+      mask-image:
+        radial-gradient(circle var(--hole-radius) at var(--inset) 50%, transparent 3px, black 3.5px),
+        radial-gradient(circle var(--hole-radius) at calc(100% - var(--inset)) 50%, transparent 3px, black 3.5px);
+
+      mask-size: 100% var(--spacing);
+      mask-repeat: repeat-y;
+      mask-composite: intersect;
+    }
+
+    &.drop {
+      overflow: visible;
+
+      .pi-printer-paper:not(.clone) {
+        position: absolute;
+        visibility: hidden;
+      }
+      .pi-printer-paper.clone {
+        animation: drop 1s ease-in forwards;
+      }
+    }
+  }
+}
+
+@font-face {
+  font-family: 'E1234';
+  src: url('../fonts/E1234.ttf');
+}
+
+.clock {
+  position: absolute;
+  z-index: -1;
+  font-family: 'LeagueMono', 'E1234';
+  padding: 4px;
+  border: 4px inset #ddd;
+  color: greenyellow;
+  transform: rotate(1deg);
+  background-color: #333;
+  left: 350px;
+  bottom: 500px;
+  filter: drop-shadow(-2px 6px rgba(0, 0, 0, .5));
+
+  &:after {
+    content: 'Server time';
+    position: absolute;
+    font-family: 'Rajdhani';
+    left: 0;
+    top: -30px;
+    background-color: #ccc;
+    color: #000;
+    width: 100%;
+    text-align: center;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    text-transform: uppercase;
+    font-weight: bold;
+    border: 1px inset #ccc;
+  }
+}
+
+#pi-board {
+  position: absolute;
+  z-index: -1;
+  bottom: 5px;
+  right: 66px;
+  width: 192px;
+  image-rendering: pixelated;
+}
+
+@keyframes print {
+  0% {
+    max-height: 0;
+  }
+  100% {
+    max-height: 100px; /* how much the paper comes out */
+  }
+}
+@keyframes roll {
+  0% {
+    max-height: 100px;
+  }
+  100% {
+    max-height: 112px;
+  }
+}
+@keyframes drop {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(900px) rotate(60deg);
+    opacity: 0;
+  }
+}

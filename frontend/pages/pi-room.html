@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/theme-ui.css">
+  <link rel="stylesheet" href="../css/nav-sidebar.css">
+  <link rel="stylesheet" href="../css/pi-room.css">
+</head>
+<body>
+  <div class="nav-container standalone">
+    <div class="frame-border-image panel-content block-centered scrollbar-content">
+      <div class="blog-container scrollbar-viewport room">
+
+        <div class="light-beam"></div>
+
+        <div class="clock" id="pi-metrics-time"></div>
+
+        <div id="pi-printer">
+          <button class="print-btn" onclick="startPrint()">Print</button>
+          <img src="../assets/img/printer.png" alt="">
+          <div class="pi-printer-reveal-container">
+            <div class="pi-printer-paper">
+              <span>--------------------</span>
+              <br>
+              <br>
+              <span>
+                CPU temperature:
+              </span>
+              <br>
+              <span id="pi-metrics-cputemp">N/A</span>
+              <br>
+              <br>
+              <span>
+                Uptime:
+              </span>
+              <br>
+              <span id="pi-metrics-uptime">N/A</span>
+              <br>
+              <br>
+              <span>
+                Date printed:
+              </span>
+              <br>
+              <span id="pi-metrics-printed"></span>
+              <br>
+              <br>
+              <span>---- Pi metrics ----</span>
+            </div>
+          </div>
+        </div>
+
+        <img id="pi-board" src="../assets/img/pi-board.png">
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/http-client.js"></script>
+  <script src="../js/navigator.js"></script>
+  <script src="../js/scrollbar.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/clock.js"></script>
+  <script src="../js/pi-printer.js"></script>
+  <script src="../js/pi.js"></script>
+</body>
+</html>

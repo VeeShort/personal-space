@@ -1,7 +1,7 @@
 # Build outputs
 **/bin/
 **/obj/
-*.db
+**/db/
 **/publish/
 publish-pi.sh
 migrations-pi.sh

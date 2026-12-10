@@ -12,131 +12,9 @@
   <link rel="stylesheet" href="./css/stats.css">
   <link rel="stylesheet" href="./css/floppy.css">
   <link rel="stylesheet" href="./css/pi.css">
+  <link rel="stylesheet" href="./css/index.css">
+  <link rel="stylesheet" href="./css/iframe.css">
   <link rel="shortcut icon" href="./assets/img/favicon.png" type="image/png">
-  <style>
-    body {
-      background-image: url('./assets/img/view-above-the-clouds.png');
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: bottom;
-
-      &::before {
-        content: '';
-        position: absolute;
-        background-color: pink;
-        opacity: 0.3;
-        width: 100%;
-        height: 100%;
-        z-index: -1;
-        pointer-events: none;
-      }
-
-      &.dark {
-        background-image: url('./assets/img/bg-blue-sky-dark.png');
-        background-position: top;
-
-        &::before {
-          display: none;
-        }
-      }
-    }
-
-    iframe[name="content"] {
-      display: block;
-      width: 100%;
-      max-width: 700px;
-      height: 100%;
-    }
-    #rotating-pc {
-      position: absolute;
-      bottom: 24px;
-      right: 24px;
-    }
-    .under-construction {
-      background-image: url('./assets/img/space-bg.jpg');
-      background-size: 256px 256px;
-
-      img {
-        display: block;
-        width: 600px;
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        margin: auto;
-      }
-    }
-    .menu-container {
-      position: relative;
-      width: 640px;
-      height: 480px;
-      margin: 0 auto;
-    }
-    #header-img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      margin: 0 auto;
-      width: 860px;
-      height: 128px;
-      image-rendering: auto;
-    }
-
-    .main {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      width: 100%;
-      padding: 60px 30px;
-      border-top: 4px solid pink;
-      border-bottom: 4px solid lightseagreen;
-    }
-
-    #skytown-gif {
-      width: 100%;
-      margin-top: calc(35px * 4);
-    }
-
-    #floppy {
-      position: absolute;
-      top: -60px;
-    }
-
-    #keyboard-btn {
-      z-index: 0;
-      position: absolute;
-      bottom: 30px;
-      left: -30px;
-      cursor: pointer;
-
-      &:hover {
-        transform: scale(1.1);
-      }
-    }
-    .buttons {
-      position: absolute;
-      bottom: 14px;
-      margin: auto;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-    }
-    .blinkies {
-      position: absolute;
-      bottom: 180px;
-      right: 0;
-      left: 0;
-      margin: auto;
-      width: 150px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-  </style>
 </head>
 <body>
   <div class="main">
@@ -195,6 +73,20 @@
       frameborder="0"
     ></iframe>
 
+    <div class="portal-wrapper">
+      <iframe
+        name="portal"
+        src="./pages/pi-room.html"
+        frameborder="0"
+      ></iframe>
+    </div>
+
+    <img
+      src="./assets/img/ui/back.gif"
+      class="portal-back-btn"
+      data-portal-exit
+    >
+
     <div id="sidepane">
       <div id="floppy">
         <div id="floppy-score" class="hidden"></div>
@@ -206,37 +98,40 @@
         <img src="./assets/img/lsd.gif" alt="LSD">
       </div>
 
-      <img id="skytown-gif" src="./assets/img/skytown-animation.gif" alt="SkyTown gif">
-
-      <div id="pi-container">
-        <div class="status-text">
-          <!-- Health -->
-          <div id="pi-ok" class="hidden">
-            <img src="./assets/img/green-light.gif" alt="Green light">
-            <b>Pi is doing great</b>
+      <table>
+        <tr>
+          <td>
+            <img
+              id="skytown-gif"
+              src="./assets/img/skytown-animation.gif"
+              alt="SkyTown gif"
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div id="pi-room-door">
+            <div class="label">
+              <img src="./assets/img/ui/icon-server.png" alt="">
+              Server
+            </div>
+            <div class="entrance">
+              <img
+                id="pi-nok"
+                src="./assets/img/door-closed.png"
+                class="hidden door-closed"
+              >
+              <img
+                data-portal-enter
+                id="pi-ok"
+                src="./assets/img/door.png"
+                class="hidden"
+              >
+            </div>
           </div>
-          <div id="pi-nok" class="hidden">
-            <img src="./assets/img/red-light.gif" alt="Red light">
-            <b>Not operational</b>
-          </div>
-
-          <!-- Metrics -->
-          <div class="pi-row" id="pi-row-cpu">
-            <img src="./assets/img/chip.png" alt="cpu">
-            CPU temp. <b><span id="pi-metrics-cputemp">N/A</span></b>
-          </div>
-          <div class="pi-row">
-            <img src="./assets/img/hourglass.png" alt="uptime">
-            Uptime <b><span id="pi-metrics-uptime">N/A</span></b>
-          </div>
-          <div class="pi-row">
-            <img src="./assets/img/clock-static.png" alt="time">
-            Pi time <b><span id="pi-metrics-time">N/A</span></b>
-          </div>
-        </div>
-        <img id="pi-board" src="./assets/img/pi-board.png" alt="Pi board">
-        <img id="pi-cpu" src="./assets/img/pi-cpu.png" alt="Pi CPU">
-      </div>
+          </td>
+        </tr>
+      </table>
 
       <div class="stats-container">
         <div id="stats">
@@ -275,18 +170,25 @@
 
   <script src="./js/navigator.js"></script>
 </body>
-<script>
-  window.appState = {
-    isMenuBlocked: true
-  };
-</script>
 <script src="./js/floppy.js"></script>
 <script src="./js/iframe.js"></script>
 <script src="./js/http-client.js"></script>
 <script src="./js/stats.js"></script>
 <script src="./js/yt-controls.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="./js/clock.js"></script>
-<script src="./js/pi.js"></script>
 <script src="./js/theme.js"></script>
+<script>
+  (async () => {
+    const ok = document.getElementById('pi-ok');
+    const nok = document.getElementById('pi-nok');
+    const response = await HttpClient.get({ url: '/pi/health' });
+
+    if (!response) {
+      nok.classList.remove('hidden');
+    } else {
+      ok.classList.remove('hidden')
+    }
+  })();
+</script>
+<script src="./js/portal.js"></script>
 </html>

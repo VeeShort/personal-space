@@ -8,6 +8,7 @@ const pages = {
   devlog: 'devlog.html',
   gallery: 'gallery.html',
   credits: 'credits.html',
+  piRoom: 'pi-room.html',
 };
 
 window.addEventListener('message', (e) => {

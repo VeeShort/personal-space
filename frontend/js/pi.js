@@ -1,28 +1,28 @@
 (async () => {
   const cpuEl = document.getElementById('pi-cpu');
-  const statusOkEl = document.getElementById('pi-ok');
-  const statusNokEl = document.getElementById('pi-nok');
+  // const statusOkEl = document.getElementById('pi-ok');
+  // const statusNokEl = document.getElementById('pi-nok');
   const metricsCpuTempEl = document.getElementById('pi-metrics-cputemp');
   const metricsUptimeEl = document.getElementById('pi-metrics-uptime');
 
   const cpuRowEl = document.getElementById('pi-row-cpu');
 
-  const health = await HttpClient.get({ url: '/pi/health' });
+  // const health = await HttpClient.get({ url: '/pi/health' });
   const metrics = await HttpClient.get({ url: '/pi/metrics' });
 
-  showHealthStatus(!!health?.status);
+  // showHealthStatus(!!health?.status);
   showCpuTemp(metrics?.temp?.cpu);
   showUptime(metrics?.uptime);
   showLocalTime(metrics?.localTime?.timestamp);
 
-  function showHealthStatus(isLive) {
-    isLive
-      ? statusOkEl.classList.remove('hidden')
-      : statusNokEl.classList.remove('hidden');
-  }
+  // function showHealthStatus(isLive) {
+  //   isLive
+  //     ? statusOkEl.classList.remove('hidden')
+  //     : statusNokEl.classList.remove('hidden');
+  // }
 
   function showCpuTemp(temperature) {
-    if (!temperature) {
+    if (!temperature || !metricsCpuTempEl) {
       return;
     }
 
@@ -32,7 +32,7 @@
   }
 
   function showUptime(time) {
-    if (!time) {
+    if (!time || !metricsUptimeEl) {
       return;
     }
 
@@ -65,11 +65,11 @@
     });
   }
 
-  cpuRowEl.addEventListener('mouseenter', () => {
-    cpuEl.classList.add('active');
+  cpuRowEl?.addEventListener('mouseenter', () => {
+    cpuEl?.classList.add('active');
   });
-  cpuRowEl.addEventListener('mouseleave', () => {
-    cpuEl.classList.remove('active');
+  cpuRowEl?.addEventListener('mouseleave', () => {
+    cpuEl?.classList.remove('active');
   });
 
 })();

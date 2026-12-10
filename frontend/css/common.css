@@ -165,6 +165,10 @@ a {
   bottom: 0;
   right: 0;
   margin: 0 auto;
+
+  &.standalone {
+    max-width: 1058px;
+  }
 }
 
 .flex-align-center {
@@ -175,5 +179,18 @@ a {
 @media screen and (width <= 1440px) {
   .main {
     padding-right: 160px!important;
+  }
+}
+
+.portal-back-btn {
+  position: absolute;
+  bottom: 10px;
+  left: 138px;
+  z-index: 2;
+  cursor: pointer;
+  image-rendering: pixelated;
+
+  &:hover {
+    transform: scale(1.1);
   }
 }

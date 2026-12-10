@@ -26,6 +26,10 @@ const navItems = [
   {
     label: 'Gallery',
     page: 'gallery'
+  },
+  {
+    label: 'PiRoom',
+    page: 'pi-room',
   }
 ];
 

@@ -1,0 +1,60 @@
+.portal-wrapper {
+  width: 0;
+  height: 0;
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  overflow: hidden;
+
+  &.expanded {
+    animation: 1s expand steps(10) forwards;
+
+    /* iframe[name="portal"] {
+      animation: 1s expand-iframe steps(10) forwards;
+    } */
+  }
+
+  iframe[name="portal"] {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    width: 1028px;
+    height: 730px;
+  }
+}
+
+@keyframes fadeout {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes expand {
+  0% {
+    width: 0;
+    height: 0;
+    outline: 1px solid green;
+  }
+  100% {
+    width: 1058px;
+    height: calc(100% - 120px);
+    outline: none;
+  }
+}
+@keyframes expand-iframe {
+  0% {
+    transform: translateX(-50%) translateY(-50%);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
