@@ -4,7 +4,8 @@
 
   img {
     width: 33.3%;
-    min-width: 128px;
     object-fit: contain;
+    padding: 4px;
+    border: 1px solid #333;
   }
 }

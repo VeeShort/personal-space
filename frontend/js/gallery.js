@@ -21,7 +21,7 @@
     photos.forEach(photo => {
       const item = template.content.cloneNode(true);
 
-      item.querySelector('img').src = photo.thumb.url;
+      item.querySelector('img').src = photo.full.url;
 
       container.appendChild(item);
     });

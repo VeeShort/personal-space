@@ -184,9 +184,11 @@ a {
 
 .portal-back-btn {
   position: absolute;
-  bottom: 10px;
-  left: 138px;
+  top: 10px;
+  left: 0;
+  right: 0;
   z-index: 2;
+  margin: auto;
   cursor: pointer;
   image-rendering: pixelated;
 

@@ -44,7 +44,11 @@
           <img src="./assets/img/ui/icon-credits.png" alt="">
           <span>Credits</span>
         </div>
-        <div class="nav-button double" data-target="gallery" onclick="navigate('gallery')">
+        <div
+          class="nav-button double"
+          data-target="gallery"
+          data-portal-enter="./pages/gallery.html"
+        >
           <img src="./assets/img/ui/icon-gallery.png" alt="">
           <span>Gallery</span>
         </div>
@@ -76,7 +80,6 @@
     <div class="portal-wrapper">
       <iframe
         name="portal"
-        src="./pages/pi-room.html"
         frameborder="0"
       ></iframe>
     </div>
@@ -122,7 +125,7 @@
                 class="hidden door-closed"
               >
               <img
-                data-portal-enter
+                data-portal-enter="./pages/pi-room.html"
                 id="pi-ok"
                 src="./assets/img/door.png"
                 class="hidden"
@@ -183,10 +186,10 @@
     const nok = document.getElementById('pi-nok');
     const response = await HttpClient.get({ url: '/pi/health' });
 
-    if (!response) {
-      nok.classList.remove('hidden');
-    } else {
+    if (response?.status) {
       ok.classList.remove('hidden')
+    } else {
+      nok.classList.remove('hidden');
     }
   })();
 </script>
