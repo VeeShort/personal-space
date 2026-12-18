@@ -1,5 +1,6 @@
 (() => {
   const img = document.querySelector('#photo img');
+  const photoLink = document.querySelector('#photo a');
   const imgList = document.querySelector('.photo-previews');
   const previewTemplate = document.getElementById('photo-preview-template');
   const nextPhotoBtn = document.getElementById('photo-prev-btn');
@@ -26,7 +27,11 @@
   }
 
   function renderPhoto() {
-    img.src = photos[activeIdx].full.url;
+    const url = photos[activeIdx].full.url
+
+    img.src = url;
+    photoLink.href = url;
+    photoLink.target = '_blank';
   }
 
   function generatePreviews() {
