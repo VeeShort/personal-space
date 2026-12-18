@@ -1,7 +1,7 @@
 .stats-container {
   position: absolute;
   bottom: -20px;
-  left: 20px;
+  left: -5px;
   width: 256px;
   height: 256px;
 
@@ -40,7 +40,7 @@
   }
 
   #stats-graph {
-    margin-top: 12px;
+    margin-top: 5px;
     height: 100px;
     width: 100%;
     display: flex;
@@ -49,6 +49,7 @@
     gap: 3px;
     border: 1px solid greenyellow;
     padding: 3px;
+    background-color: darkcyan;
 
     .stats-column {
       width: 100%;
@@ -60,12 +61,22 @@
       align-items: flex-end;
       justify-content: center;
       font-weight: 600;
+      border-top: 4px solid lightseagreen;
+      border-right: 4px solid lightpink;
+      border-radius: 4px 0 0 0;
 
       &.stats-zero {
         background-color: palevioletred;
+        border: none;
+        border-radius: none;
         height: 2px;
       }
     }
+  }
+
+  #stats-graph-label {
+    font-size: 16px;
+    margin-top: 4px;
   }
 }
 

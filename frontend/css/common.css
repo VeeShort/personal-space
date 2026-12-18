@@ -28,15 +28,20 @@ h1 {
   src: url('../fonts/Rajdhani-Regular.ttf');
 }
 
+@font-face {
+  font-family: 'FreePixel';
+  src: url('../fonts/Free_Pixel.ttf');
+}
+
 body {
-  font-family: 'Rajdhani', 'Times New Roman', Times, sans-serif;
+  font-family: 'FreePixel', 'Rajdhani', 'Times New Roman', Times, sans-serif;
   background-color: black;
   image-rendering: pixelated;
   font-size: 16px;
 }
 
 button {
-  font-family: 'Rajdhani', 'Times New Roman', Times, sans-serif;
+  font-family: 'FreePixel', 'Rajdhani', 'Times New Roman', Times, sans-serif;
   font-size: 16px;
 }
 

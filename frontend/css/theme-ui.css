@@ -78,15 +78,15 @@
   }
 }
 
-.header-twisted {
-  background-image: url('../assets/img/ui/header-item-1.png');
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  padding: 30px 40px;
+.header {
+  padding: 12px 0 7px 0;
   image-rendering: pixelated;
   color: #eee;
   font-size: 24px;
+  background-color: darkcyan;
+  text-align: center;
+  text-transform: uppercase;
+  filter: drop-shadow(-3px 3px #333);
 }
 
 body.dark {
@@ -125,5 +125,9 @@ body.dark {
   .panel-content {
     background-image: none;
     background-color: #000;
+  }
+
+  .guestbook-message-container {
+    border-color: #ccc;
   }
 }
