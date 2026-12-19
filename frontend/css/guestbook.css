@@ -13,6 +13,7 @@
   form {
     display: flex;
     flex-direction: column;
+    gap: 4px;
 
     * {
       display: block;
@@ -20,6 +21,10 @@
 
     input, textarea {
       padding: 2px 5px;
+      font-size: 16px;
+      font-family: 'FreePixel';
+      outline: none;
+      border: none;
     }
 
     textarea {
@@ -35,6 +40,7 @@
 
       button {
         width: 80px;
+        cursor: pointer;
       }
     }
   }
@@ -49,16 +55,15 @@
   columns: 1 250px;
   column-gap: 16px;
   overflow-y: auto;
-  padding: 4px 10px;
 }
 
 .guestbook-message-container {
   padding: 5px 8px;
   break-inside: avoid;
-  margin-bottom: 2px;
+  margin-bottom: 12px;
   background: brown;
   border: 1px solid;
-  border-left: 6px solid;
+  border-left: 12px solid;
   border-color: darkred;
 
   color: #fff;

@@ -12,7 +12,7 @@
 </head>
 <body>
   <div id="form-guestbook" class="frame-border-image panel-content hidden">
-    <form onsubmit="onFormSubmit(event)">
+    <form>
       <input
         type="text"
         name="username"
@@ -28,13 +28,13 @@
       <textarea
         required
         name="message"
-        placeholder="Message"
+        placeholder="Message*"
         maxlength="255"
       ></textarea>
       <br>
       <div class="form-controls">
+        <button type="button" id="close-form">Close</button>
         <button type="submit">Send</button>
-        <button type="button" onclick="hideForm()">Close</button>
       </div>
     </form>
   </div>
@@ -48,14 +48,10 @@
 
         <p>Leave <b>your trace</b> by signing my guestbook! :)</p>
 
-        <p id="signed-false" class="flex-align-center">
-          <span>Feel free to <a onclick="showForm()">sign</a></span>
+        <p class="flex-align-center">
+          <span>Feel free to <a id="show-form">sign</a></span>
           <img src="../assets/img/point_finger.gif">
         </p>
-
-        <b>
-          <p id="signed-true" class="hidden">You've already signed the guestbook. Thank you!</p>
-        </b>
 
         <center>
           <p>Latest messages</p>
@@ -86,144 +82,7 @@
   </template>
 
   <script src="../js/navigator.js"></script>
-  <script>
-    updateSignMessage();
-
-    (async function () {
-      getMessages();
-    })();
-
-    const formContainer = document.getElementById('form-guestbook');
-    const form = document.querySelector('#form-guestbook form');
-
-    const container = document.getElementById('messages');
-    const errTemplate = document.getElementById('error-template');
-    const emptyTemplate = document.getElementById('empty-template');
-    const messageTemplate = document.getElementById('message-template');
-
-    // parent.postMessage({
-    //   type: 'play-audio',
-    //   audio: 'guestbook',
-    // });
-
-    function showForm() {
-      formContainer.classList.remove('hidden');
-    }
-
-    function hideForm() {
-      form.reset();
-      formContainer.classList.add('hidden');
-    }
-
-    async function onFormSubmit(event) {
-      event.preventDefault();
-
-      const formData = new FormData(form);
-
-      hideForm();
-
-      const message = await HttpClient.post({
-        url: '/guestbook/message',
-        data: {
-          username: (formData.get('username') ?? '').trim(),
-          message: (formData.get('message') ?? '').trim(),
-          website: (formData.get('website') ?? '').trim()
-        },
-      });
-
-      const msgNodes = document.querySelectorAll('.message');
-
-      if (!msgNodes.length) {
-        container.replaceChildren();
-      }
-
-      addMessage(message, true);
-
-      localStorage.setItem('isGuestbookSigned', '1');
-      updateSignMessage();
-    }
-
-    function updateSignMessage() {
-      const isGuestbookSigned = localStorage.getItem('isGuestbookSigned');
-      const msgNotSigned = document.getElementById('signed-false');
-      const msgSigned = document.getElementById('signed-true');
-
-      if (isGuestbookSigned === '1') {
-        msgNotSigned.classList.add('hidden');
-        msgSigned.classList.remove('hidden');
-      } else {
-        msgNotSigned.classList.remove('hidden');
-        msgSigned.classList.add('hidden');
-      }
-    }
-
-    function render(messages) {
-      container.replaceChildren();
-
-      if (!messages.length) {
-        showEmptyMessage();
-
-        return;
-      }
-
-      messages.forEach(message => addMessage(message));
-    }
-
-    function showEmptyMessage() {
-      const emptyNode = emptyTemplate.content.cloneNode(true);
-
-      container.appendChild(emptyNode);
-    }
-
-    function addMessage(message, prepend = false) {
-      const item = messageTemplate.content.cloneNode(true);
-
-      item.querySelector('.username').textContent = message.username;
-      item.querySelector('.message').textContent = message.message;
-
-      const website = item.querySelector('.website');
-
-      if (message.website) {
-        website.href = message.website;
-        website.textContent = message.website;
-      } else {
-        website.remove();
-      }
-
-      const dateFormatted = new Intl.DateTimeFormat(undefined, {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      }).format(new Date(message.createdAt));
-
-      item.querySelector('.date').textContent = dateFormatted;
-
-      prepend
-        ? container.prepend(item)
-        : container.appendChild(item);
-    }
-
-    async function getMessages() {
-      const messages = await HttpClient.get({
-        url: '/guestbook/messages',
-      });
-
-      if (messages) {
-        setTimeout(() => {
-          render(messages);
-        }, 500);
-      } else {
-        showError();
-      }
-    }
-
-    function showError() {
-      container.replaceChildren();
-
-      const errTpl = errTemplate.content.cloneNode(true);
-
-      container.appendChild(errTpl);
-    }
-  </script>
+  <script src="../js/guestbook.js"></script>
   <script src="../js/theme.js"></script>
 </body>
 </html>
