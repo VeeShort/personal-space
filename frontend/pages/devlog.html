@@ -30,7 +30,14 @@
       <div class="blog-container scrollbar-viewport">
         <ul class="list">
           <li>
-            <div>[18 Dec, 2026] <img src="../assets/img/new.gif"></div>
+            <div>[20 Dec, 2026] <img src="../assets/img/new.gif"></div>
+            - Fixed a bug where the 'website' field in the Guestbook form was submitted without a URL scheme.
+            Thanks <a href="https://mufb.lol" target="_blank">mufb.lol</a> for posting such message :)
+            <br>
+            - Fixed scrollbar not being rendered in Guestbook
+          </li>
+          <li>
+            <div>[18 Dec, 2026]</div>
             - Added Free_Pixel font
             <br>
             - Updated "About" page text
@@ -229,5 +236,15 @@
   <script src="../js/navigator.js"></script>
   <script src="../js/scrollbar.js"></script>
   <script src="../js/theme.js"></script>
+
+  <script>
+    // allow links to open in the "main" window instead if page is inside an iframe
+    if (window.self !== window.top) {
+      const base = document.createElement('base');
+
+      base.target = '_top';
+      document.head.prepend(base);
+    }
+  </script>
 </body>
 </html>

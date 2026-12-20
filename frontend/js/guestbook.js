@@ -74,7 +74,7 @@
     const website = item.querySelector('.website');
 
     if (message.website) {
-      website.href = message.website;
+      website.href = normalizeUrl(message.website);
       website.textContent = message.website;
     } else {
       website.remove();
@@ -112,6 +112,16 @@
     const errTpl = errTemplate.content.cloneNode(true);
 
     container.appendChild(errTpl);
+  }
+
+  function normalizeUrl(url) {
+    url = url.trim();
+
+    if (!/^https?:\/\//i.test(url)) {
+      url = `https://${url}`;
+    }
+
+    return url;
   }
 
   closeFormBtn.addEventListener('click', () => { hideForm(); });
